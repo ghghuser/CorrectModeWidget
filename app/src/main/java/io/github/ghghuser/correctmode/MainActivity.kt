@@ -126,7 +126,12 @@ class MainActivity : Activity() {
         val card = Ui.card(this)
         card.addView(Ui.text(this, s(R.string.status_title), 13f, secondary = true))
         if (p == null) {
-            card.addView(Ui.text(this, s(R.string.status_none), 18f, bold = true))
+            // as tall as the row of a profile (icon 60 dp), so the card does not jump when a profile is turned on
+            card.addView(Ui.hbox(this).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = dp(60)
+                addView(Ui.text(this@MainActivity, s(R.string.status_none), 18f, bold = true))
+            })
         } else {
             val head = Ui.hbox(this)
             head.addView(Widgets.preview(this, p, true, 48))
@@ -217,7 +222,7 @@ class MainActivity : Activity() {
             isFillViewport = true // the chip row is as wide as the screen: the empty part right of the last chip takes the tap too
             addView(Ui.chipsView(this@MainActivity, p).apply {
                 // the chips take the touch (not col), so they need their own pressed state
-                setBackgroundResource(android.R.drawable.list_selector_background)
+                setBackgroundResource(R.drawable.row_press)
                 setOnClickListener { edit(p) }
                 setOnLongClickListener { showMenu(p); true }
             }, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -226,7 +231,7 @@ class MainActivity : Activity() {
         val extra = listOfNotNull(s(R.string.duration_label) + ": " + Ui.durationLabel(this, p.duration), Ui.timerLabel(this, p)).joinToString("  ")
         col.addView(Ui.text(this, extra, 12f, secondary = true))
         // pressed feedback right away (the tap used to show nothing until the editor appeared)
-        col.setBackgroundResource(android.R.drawable.list_selector_background)
+        col.setBackgroundResource(R.drawable.row_press)
         col.setOnClickListener { edit(p) }
         col.setOnLongClickListener { showMenu(p); true }
         row.addView(col, Ui.lp(0, weight = 1f))

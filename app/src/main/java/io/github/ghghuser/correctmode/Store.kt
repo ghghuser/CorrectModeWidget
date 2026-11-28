@@ -36,7 +36,7 @@ object Store {
 
     /**
      * The lengths (minutes, newest first, at most [RECENT_MAX]) typed into "Enter freely"; shown in the time lists.
-     * One list shared by "turn on later" and "auto release" (both are a length in minutes).
+     * [key]: [RECENT_RELEASE] (auto release) or [RECENT_START] (turn on later), each with its own list.
      */
     fun recent(ctx: Context, key: String): List<Int> =
         (sp(ctx).getString(key, "") ?: "").split(',').mapNotNull { it.toIntOrNull() }
@@ -56,7 +56,8 @@ object Store {
         sp(ctx).edit().putString(key, list.take(RECENT_MAX).joinToString(",")).apply()
     }
 
-    const val RECENT = "recentDur"
+    const val RECENT_RELEASE = "recentDur"
+    const val RECENT_START = "recentStart"
     const val RECENT_MAX = 5
 
     /** Diagnostics: how long the last widget tap took inside the app (ms), see TapActivity. */
@@ -252,9 +253,9 @@ object Store {
         val c = Loc.wrap(ctx)
         // three profiles of your own to start with
         val list = listOf(
-            // calls vibrate, Bluetooth headphones only, everything else silent; no automatic release
+            // calls from contacts and messages from starred contacts (vibrate), Bluetooth headphones only, everything else silent; no automatic release
             Profile(newId(), c.getString(R.string.sample_vib_bt), Ringer.VIBRATE, Dnd.PRIORITY, iconKey = "vibrate",
-                calls = 1, messages = 0, mediaOnBt = true, btScope = BtMode.EARPHONE_ONLY, duration = Dur.NONE),
+                calls = 2, messages = 3, mediaOnBt = true, btScope = BtMode.EARPHONE_ONLY, duration = Dur.NONE),
             // everything silent
             Profile(newId(), c.getString(R.string.sample_mute_all), Ringer.MUTE, Dnd.NONE, iconKey = "volume_off", mediaOnBt = false),
             // alarms, calls from starred contacts, all Bluetooth audio, reminders. The ringer stays NORMAL (not vibrate, not mute):
