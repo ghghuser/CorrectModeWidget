@@ -154,8 +154,11 @@ class WizardActivity : Activity() {
         body.addView(Ui.text(this, text, 20f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(8)) }, Ui.lp())
     }
 
-    private fun label(text: String): TextView =
-        Ui.text(this, text, 15f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(GAP_DP * 2), 0, 0) }
+    private fun label(text: String, enabled: Boolean = true): TextView =
+        Ui.text(this, text, 15f, bold = true).apply {
+            gravity = Gravity.CENTER; setPadding(0, dp(GAP_DP * 2), 0, 0)
+            if (!enabled) alpha = 0.4f // same grey as the disabled answers below
+        }
 
     private fun small(text: String): TextView =
         Ui.text(this, text, 12f, secondary = true).apply { gravity = Gravity.CENTER; setPadding(dp(4), dp(GAP_DP), dp(4), 0) }
@@ -360,8 +363,8 @@ class WizardActivity : Activity() {
     private fun renderBt() {
         title(s(R.string.wiz_q_bt))
         yesNo(bt, R.string.wiz_bt_yes, R.string.wiz_bt_no) { a -> bt = a; render() }
-        body.addView(label(s(R.string.wiz_q_bt_which)), Ui.lp())
-        val on = bt == YES // greyed until "yes" is chosen
+        val on = bt == YES // greyed (the question too) until "yes" is chosen
+        body.addView(label(s(R.string.wiz_q_bt_which), on), Ui.lp())
         addRow(
             choice(s(R.string.bt_all), on && btScope == BtMode.ALL_AUDIO, on) { btScope = BtMode.ALL_AUDIO; render() },
             choice(s(R.string.bt_earphone), on && btScope == BtMode.EARPHONE_ONLY, on) { btScope = BtMode.EARPHONE_ONLY; render() },
