@@ -58,7 +58,7 @@
     <string name="released_text">解除済み。元の設定に復元</string>
     <string name="ended_external">端末が外から変更されたためオフ(%1$s)。設定の上書きなし</string>
 
-    <string name="duration_label">自動解除</string>
+    <string name="duration_label">自動でオフ</string>
     <string name="duration_ask">毎回選ぶ</string>
     <string name="duration_none">しない</string>
     <string name="duration_30">30分</string>
@@ -68,7 +68,7 @@
     <string name="duration_time">時刻を指定…</string>
     <string name="duration_datetime">毎回 日時を指定</string>
     <string name="duration_time_every">毎回 時刻を指定</string>
-    <string name="start_label">オンにするタイミング</string>
+    <string name="start_label">自動でオン</string>
     <string name="start_now">今すぐオン</string>
     <string name="start_ask">毎回選ぶ</string>
     <string name="start_30">30分後</string>
@@ -224,7 +224,7 @@
     <string name="sched_end">終了時刻: %1$s</string>
     <string name="sched_days">曜日</string>
     <string name="sched_day_names">月,火,水,木,金,土,日</string>
-    <string name="sched_hint">終了時刻を決めない場合は、上の「自動解除」に従う(「毎回選ぶ」のときは期限なし)。時刻に電源が切れていた場合は、開始から10分以内(終了時刻がある場合は終了まで)なら、起動後に開始</string>
+    <string name="sched_hint">終了時刻を決めない場合は、上の「自動でオフ」に従う(「毎回選ぶ」のときは期限なし)。時刻に電源が切れていた場合は、開始から10分以内(終了時刻がある場合は終了まで)なら、起動後に開始</string>
     <string name="err_timer">タイマーでの自動オンに問題発生(%1$s)</string>
     <string name="duration_free">自由に入力…</string>
     <string name="duration_free_title">自動解除までの時間</string>
@@ -236,7 +236,7 @@
     <string name="recent_delete_confirm">履歴から削除: %1$s</string>
     <string name="start_free_title">オンにするまでの時間</string>
     <string name="ask_dont_again">もう尋ねない</string>
-    <string name="ask_dont_again_confirm">今後は「%1$s」で自動解除し、この質問を出さなくする。\n変更は、プロファイル編集画面の「自動解除」でいつでも「毎回選ぶ」に戻せる。続ける?</string>
+    <string name="ask_dont_again_confirm">今後は「%1$s」で自動解除し、この質問を出さなくする。\n変更は、プロファイル編集画面の「自動でオフ」でいつでも「毎回選ぶ」に戻せる。続ける?</string>
     <string name="ask_time_not_saved">指定時刻は保存不可(今回だけ使用)</string>
     <string name="main_hint">アイコンをタップ=オン/オフ ・ カードをタップ=編集 ・ 長押し=メニュー</string>
     <string name="menu_edit">編集</string>
@@ -317,6 +317,8 @@
     <string name="widget_order_title">選択中(この順に並ぶ)</string>
     <string name="widget_order_hint">チェックした順に並ぶ。▲▼で入れ替え</string>
     <string name="widget_add_title">追加できるプロファイル</string>
+    <string name="widget_move_up">%1$s: 上へ</string>
+    <string name="widget_move_down">%1$s: 下へ</string>
     <string name="look_hint">ウィジェットのボタンの見た目(アイコン・色・形・余白)を設定</string>
     <string name="look_edit">見た目を編集</string>
     <string name="done">完了</string>

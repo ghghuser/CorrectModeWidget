@@ -58,7 +58,7 @@
     <string name="released_text">Auto release done. Your previous settings are back.</string>
     <string name="ended_external">Turned off because the phone was changed from outside (%1$s). Nothing was overwritten.</string>
 
-    <string name="duration_label">Auto release</string>
+    <string name="duration_label">Auto off</string>
     <string name="duration_ask">Ask every time</string>
     <string name="duration_none">Never</string>
     <string name="duration_30">30 minutes</string>
@@ -68,7 +68,7 @@
     <string name="duration_time">At a set time…</string>
     <string name="duration_datetime">Pick a date and time (every time)</string>
     <string name="duration_time_every">Pick a time (every time)</string>
-    <string name="start_label">Turn-on timing</string>
+    <string name="start_label">Auto on</string>
     <string name="start_now">Turn on now</string>
     <string name="start_ask">Ask every time</string>
     <string name="start_30">30 minutes later</string>
@@ -224,7 +224,7 @@
     <string name="sched_end">End: %1$s</string>
     <string name="sched_days">Days</string>
     <string name="sched_day_names">Mon,Tue,Wed,Thu,Fri,Sat,Sun</string>
-    <string name="sched_hint">Without an end time, the auto release of the profile applies (no limit if it is ask every time). If the phone was off at the start time, it still starts after boot within 10 minutes of the start (or until the end time, if there is one).</string>
+    <string name="sched_hint">Without an end time, the Auto off setting of the profile applies (no limit if it is ask every time). If the phone was off at the start time, it still starts after boot within 10 minutes of the start (or until the end time, if there is one).</string>
     <string name="err_timer">The timer could not turn a profile on (%1$s).</string>
     <string name="duration_free">Enter freely…</string>
     <string name="duration_free_title">Time until auto release</string>
@@ -236,7 +236,7 @@
     <string name="recent_delete_confirm">Delete from history: %1$s</string>
     <string name="start_free_title">Time until turn-on</string>
     <string name="ask_dont_again">Do not ask again</string>
-    <string name="ask_dont_again_confirm">From now on %1$s is used for the auto release and this question is not shown.\nYou can switch back to ask every time under Auto release in the profile editor. Continue?</string>
+    <string name="ask_dont_again_confirm">From now on %1$s is used for the auto release and this question is not shown.\nYou can switch back to ask every time under Auto off in the profile editor. Continue?</string>
     <string name="ask_time_not_saved">A set time cannot be saved (used this once only).</string>
     <string name="main_hint">Tap the icon = on / off · tap the card = edit · long press = menu</string>
     <string name="menu_edit">Edit</string>
@@ -317,6 +317,8 @@
     <string name="widget_order_title">Selected (in this order)</string>
     <string name="widget_order_hint">In the order they were ticked. Change it with the arrows.</string>
     <string name="widget_add_title">Profiles to add</string>
+    <string name="widget_move_up">Move %1$s up</string>
+    <string name="widget_move_down">Move %1$s down</string>
     <string name="look_hint">Icon, colours, shape and margins of the widget button.</string>
     <string name="look_edit">Edit the look</string>
     <string name="done">Done</string>
