@@ -83,7 +83,7 @@ object TimeChooser {
             dialog?.dismiss(); onPick(code)
         }
         footer?.invoke(box)
-        dialog = AlertDialog.Builder(a)
+        dialog = AlertDialog.Builder(a, R.style.AppDialogCompact)
             .setTitle(title)
             .setView(android.widget.ScrollView(a).apply { addView(box) })
             .setOnCancelListener { onCancel() }

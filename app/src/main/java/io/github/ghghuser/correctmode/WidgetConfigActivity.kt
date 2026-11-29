@@ -65,7 +65,7 @@ class WidgetConfigActivity : Activity() {
                 if (pos >= 0 && order.size > 1) {
                     fun arrow(text: String, desc: Int, show: Boolean, to: Int) = Ui.button(this, text) { order.add(to, order.removeAt(pos)); render() }.apply {
                         contentDescription = Loc.str(this@WidgetConfigActivity, desc, p.name) // the text is only an arrow: name the profile and the direction
-                        minWidth = 0; minHeight = 0; visibility = if (show) android.view.View.VISIBLE else android.view.View.INVISIBLE // keeps the columns aligned
+                        minWidth = 0; minHeight = 0; isEnabled = show; alpha = if (show) 1f else 0.4f // the top row has no up arrow, the bottom row no down arrow: shown grey, columns stay aligned
                     }
                     row.addView(arrow("▲", R.string.widget_move_up, pos > 0, pos - 1), Ui.lp(dp(44), dp(40)))
                     row.addView(arrow("▼", R.string.widget_move_down, pos < order.size - 1, pos + 1), Ui.lp(dp(44), dp(40)))

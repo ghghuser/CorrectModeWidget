@@ -255,7 +255,7 @@ class MainActivity : Activity() {
 
     private fun showMenu(p: Profile) {
         val items = arrayOf(s(R.string.menu_edit), s(R.string.menu_copy), s(R.string.delete))
-        AlertDialog.Builder(this).setTitle(p.titlePrefix() + p.name).setItems(items) { _, which ->
+        AlertDialog.Builder(this, R.style.AppDialogCompact).setTitle(p.titlePrefix() + p.name).setItems(items) { _, which ->
             when (which) {
                 0 -> edit(p)
                 1 -> { ProfileOps.copy(this, p); tab = 0; rebuild() }
@@ -271,7 +271,7 @@ class MainActivity : Activity() {
     private fun chooseHowToAdd() {
         // a new profile always goes to the left tab (your own)
         val items = arrayOf(s(R.string.add_manual), s(R.string.add_wizard), s(R.string.add_pattern))
-        AlertDialog.Builder(this).setTitle(s(R.string.add_choose_title)).setItems(items) { _, which ->
+        AlertDialog.Builder(this, R.style.AppDialogCompact).setTitle(s(R.string.add_choose_title)).setItems(items) { _, which ->
             tab = 0
             try { getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("tab", 0).apply() } catch (e: Exception) { }
             when (which) {
@@ -284,7 +284,7 @@ class MainActivity : Activity() {
 
     private fun choosePattern() {
         val names = Patterns.NAMES.map { s(it) }.toTypedArray()
-        AlertDialog.Builder(this).setTitle(s(R.string.add_pattern_title)).setItems(names) { _, i ->
+        AlertDialog.Builder(this, R.style.AppDialogCompact).setTitle(s(R.string.add_pattern_title)).setItems(names) { _, i ->
             startActivity(Intent(this, ProfileEditActivity::class.java).putExtra("pattern", i))
         }.setNegativeButton(android.R.string.cancel, null).show()
     }

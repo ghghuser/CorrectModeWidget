@@ -267,7 +267,7 @@ object Ui {
     }
 
     fun choose(a: Activity, title: String, labels: List<String>, current: Int, cb: (Int) -> Unit) {
-        AlertDialog.Builder(a)
+        AlertDialog.Builder(a, R.style.AppDialogCompact)
             .setTitle(title)
             .setSingleChoiceItems(labels.toTypedArray(), current) { d, which -> cb(which); d.dismiss() }
             .setNegativeButton(android.R.string.cancel, null)
