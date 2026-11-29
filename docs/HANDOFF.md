@@ -89,3 +89,21 @@
 - Project docs への反映: `Projects project_write` の `local_path` はワーキングディレクトリ内の絶対パス(例 `/home/claude/correctmodewidget/.tmp.md`)でのみ可。書いたら一時ファイルを削除
 - 記憶(memory)は `/projects/01a1c610-1d31-72d3-931c-a635cfb83628/` 配下のみ書ける
 - 追加仕様(Android.txt)のうち常時適用: 作業を細かく区切る/リポジトリ直下を最小に/READMEの開発者向けは最下段に簡素に/成果物は直近2つ/docsのみはビルドしない/アイコンは icon.svg・png/ダークテーマ/言語設定/文体統一(話し言葉・命令文を避ける、体言止め可)/APK名 `<app>-build<N>-debug.apk`/最後に数回に分けて穴・バグを点検
+
+## 12. 最近の決定事項(2026-11-27〜29。ユーザーが決めたもの)
+- 日本語の文体: 体言止めで短く(話し言葉・命令文を避ける)。確認ダイアログは短い疑問形(「〜する?」「続ける?」)。docs/WIZARD_SPEC.md はユーザー原文のまま残す(書き換えない)
+- 見出し: 編集画面などの「自動でオン」(旧オンにするタイミング)/「自動でオフ」(旧自動解除)。選択肢: 解除「しない」、オン「今すぐオン」、「毎回選ぶ」「毎回 時刻を指定」「毎回 日時を指定」
+- 時間リスト: 固定の30分/1時間/2時間は無し。「自由に入力」の履歴は最大5件で、開始用と解除用は別々
+- ウィザード: Q3の見出し「対象は?」。質問文は短く。最後の「お疲れさまでした。」は残す。選択肢ボタンは丸型で、1つだけのボタンは幅70%中央
+- 「何もオンになっていません」のカードは一覧の行と同じくらいの高さ(ユーザー確認: 「ずいぶんましになった」)
+- 押下表示は灰色の波紋(オレンジの光は不可)。「自分用/テンプレート」はセグメントボタン
+- 汎用サンプルは通話=連絡先のみ、メッセージ=スター付きのみ(新規インストールのみ反映)
+
+## 13. 環境メモ(作業のつまずき対策)
+- リポジトリがセッションに無いとき: `mcp__claude-code-remote__add_repo`(access=push)→ `git clone --depth 1 https://github.com/ghghuser/correctmodewidget /home/claude/correctmodewidget`(タイムアウトは長めに)→ `register_repo_root`。最初は `gh` の認証が無効なことがある(add_repo 後に `gh api` が使える)
+- 浅いclone では `git show <sha>` の差分が「全ファイル追加」に見える。`git apply -R` で逆適用しない(Store.kt が丸ごと消えかけた)。手で戻す
+- `git fetch --depth=5 origin main` → `git checkout -B 新枝 FETCH_HEAD`。push は `git -c push.negotiate=true push`
+- ビルド確認: 枝は dispatch(workflow 417051165)。約3分。`actions/runs?branch=枝` の最新を見る。同じ枝に続けて dispatch すると前のランが cancelled になることがある(正常)
+- レビュー: CodeRabbit・SonarCloud は約2〜3分、Greptile は遅れて来ることがある。古いコメントは `line` が null(修正済みの可能性)
+- 値の対応(Model/Engine): 通話・メッセージの相手 0=なし/1=全員/2=連絡先/3=スター付き
+
