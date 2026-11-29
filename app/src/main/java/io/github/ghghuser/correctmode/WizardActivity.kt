@@ -166,6 +166,11 @@ class WizardActivity : Activity() {
     /** Views side by side with the same gap everywhere. */
     private fun rowOf(vararg v: View): LinearLayout {
         val r = Ui.hbox(this)
+        if (v.size == 1) { // a lone button: not the full width (it would look stretched), 70 % and centered
+            r.weightSum = 1f; r.gravity = Gravity.CENTER_HORIZONTAL
+            r.addView(v[0], Ui.lp(0, weight = 0.7f))
+            return r
+        }
         v.forEachIndexed { i, view -> r.addView(view, Ui.lp(0, weight = 1f).apply { if (i > 0) marginStart = dp(GAP_DP) }) }
         return r
     }

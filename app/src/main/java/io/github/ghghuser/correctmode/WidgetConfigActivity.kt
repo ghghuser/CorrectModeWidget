@@ -140,7 +140,7 @@ class WidgetConfigActivity : Activity() {
                     finish()
                 }
             },
-            Ui.lp(0, weight = 1f),
+            Ui.lp(0, weight = 1f).apply { marginStart = dp(8) },
         )
         root.addView(buttons)
 

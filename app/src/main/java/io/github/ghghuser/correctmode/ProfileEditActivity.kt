@@ -351,7 +351,7 @@ class ProfileEditActivity : Activity(), BackGuard {
         }
         val callRow = Ui.hbox(this)
         callRow.addView(callsBtn, Ui.lp(0, weight = 1f))
-        callRow.addView(msgBtn, Ui.lp(0, weight = 1f))
+        callRow.addView(msgBtn, Ui.lp(0, weight = 1f).apply { marginStart = dp(8) })
         detailBox.addView(callRow)
         fun check(label: Int, get: () -> Boolean, set: (Boolean) -> Unit): CheckBox = CheckBox(this).apply {
             text = s(label); isChecked = get()
@@ -529,7 +529,7 @@ class ProfileEditActivity : Activity(), BackGuard {
             }, Ui.lp(0, weight = 1f))
             if (curImage() != null) imgRow.addView(Ui.button(this, s(R.string.image_remove)) {
                 if (editOn) p.imageFileOn = null else p.imageFile = null; refreshLook()
-            }, Ui.lp(0, weight = 1f))
+            }, Ui.lp(0, weight = 1f).apply { marginStart = dp(8) })
             lookBody.addView(imgRow)
         } else {
             lookBody.addView(Ui.text(this, s(R.string.icon_sep_hint), 12f, secondary = true).apply { setPadding(0, dp(4), 0, dp(4)) })
@@ -739,7 +739,7 @@ class ProfileEditActivity : Activity(), BackGuard {
     private fun buildButtons(root: LinearLayout) {
         val row = Ui.hbox(this)
         row.addView(Ui.button(this, getString(android.R.string.cancel)) { finish() }, Ui.lp(0, weight = 1f))
-        row.addView(Ui.button(this, s(R.string.save)) { save() }, Ui.lp(0, weight = 1f))
+        row.addView(Ui.button(this, s(R.string.save)) { save() }, Ui.lp(0, weight = 1f).apply { marginStart = dp(8) })
         root.addView(row)
         if (!isNew && p.preset >= 0) {
             root.addView(Ui.text(this, s(R.string.reset_hint), 12f, secondary = true).apply { setPadding(0, dp(12), 0, 0) })
