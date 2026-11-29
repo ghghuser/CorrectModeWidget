@@ -40,62 +40,49 @@ class WidgetConfigActivity : Activity() {
         root.addView(Ui.text(this, Loc.str(this, if (isSwitch) R.string.widget_pick_many else R.string.widget_pick_one), 15f))
         root.addView(Ui.text(this, Loc.str(this, R.string.widget_pick_count, profiles.size), 12f, secondary = true))
 
-        // one row per profile; the tab only decides which rows are visible, so ticks are kept across tabs
-        val rows = ArrayList<Triple<Profile, CheckBox, android.view.View>>()
-        val list = Ui.vbox(this)
-        if (profiles.isEmpty()) {
-            list.addView(Ui.text(this, Loc.str(this, R.string.no_profiles), 14f, secondary = true))
-        }
-        // the order of the widget: the order of this list (new ticks go to the end; change it with the arrows below)
+        // One list. On top the ticked profiles in the order of the widget (arrows change it); below them the tab with the
+        // profiles that can still be added. Ticking moves a row up / down, so the ticks and the order are one thing.
         val order = ArrayList<String>(current.filter { id -> profiles.any { it.id == id } })
-        val orderBox = Ui.vbox(this)
-        fun showOrder() {
-            orderBox.removeAllViews()
-            if (order.size < 2) return
-            orderBox.addView(Ui.text(this, Loc.str(this, R.string.widget_order_title), 14f, bold = true).apply { setPadding(0, dp(12), 0, 0) })
-            orderBox.addView(Ui.text(this, Loc.str(this, R.string.widget_order_hint), 12f, secondary = true))
-            order.forEachIndexed { i, id ->
-                val p = profiles.firstOrNull { it.id == id } ?: return@forEachIndexed
-                val row = Ui.hbox(this)
-                row.addView(Ui.text(this, "${i + 1}. " + p.titlePrefix() + p.name, 14f), Ui.lp(0, weight = 1f))
-                row.addView(Ui.button(this, "▲") { if (i > 0) { order.add(i - 1, order.removeAt(i)); showOrder() } }.apply { minWidth = 0; minHeight = 0 }, Ui.lp(dp(48), dp(40)))
-                row.addView(Ui.button(this, "▼") { if (i < order.size - 1) { order.add(i + 1, order.removeAt(i)); showOrder() } }.apply { minWidth = 0; minHeight = 0 }, Ui.lp(dp(48), dp(40)))
-                orderBox.addView(row)
+        val list = Ui.vbox(this)
+        var tab = profiles.firstOrNull { it.id in current }?.tab ?: 0 // a new widget starts on the left tab (own profiles)
+        fun render() {
+            list.removeAllViews()
+            fun profileRow(p: Profile, pos: Int): android.view.View {
+                val cb = CheckBox(this).apply {
+                    isChecked = pos >= 0
+                    contentDescription = p.name + ", " + Describe.summary(this@WidgetConfigActivity, p) // the text is a separate view: name the box
+                }
+                cb.setOnCheckedChangeListener { _, v ->
+                    if (v) { if (p.id !in order) order.add(p.id) } else order.remove(p.id)
+                    render()
+                }
+                // tick, the profile's icon at text size, name + summary (a tap on the text ticks too), and the arrows of a ticked row
+                val row = Ui.hbox(this).apply { gravity = android.view.Gravity.CENTER_VERTICAL }
+                row.addView(cb)
+                row.addView(Ui.profileIcon(this, p, marginStartDp = 4))
+                row.addView(Ui.text(this, p.name + "\n" + Describe.summary(this, p), 15f).apply { setOnClickListener { cb.toggle() } },
+                    Ui.lp(0, weight = 1f).apply { marginStart = dp(8) })
+                if (pos >= 0 && order.size > 1) {
+                    fun arrow(text: String, show: Boolean, to: Int) = Ui.button(this, text) { order.add(to, order.removeAt(pos)); render() }.apply {
+                        minWidth = 0; minHeight = 0; visibility = if (show) android.view.View.VISIBLE else android.view.View.INVISIBLE // keeps the columns aligned
+                    }
+                    row.addView(arrow("▲", pos > 0, pos - 1), Ui.lp(dp(44), dp(40)))
+                    row.addView(arrow("▼", pos < order.size - 1, pos + 1), Ui.lp(dp(44), dp(40)))
+                }
+                return row
             }
-        }
-        for (p in profiles) {
-            val cb = CheckBox(this).apply {
-                isChecked = p.id in current
-                contentDescription = p.name + ", " + Describe.summary(this@WidgetConfigActivity, p) // the text is a separate view: name the box
+            if (order.isNotEmpty()) {
+                list.addView(Ui.text(this, Loc.str(this, R.string.widget_order_title), 14f, bold = true).apply { setPadding(0, dp(8), 0, 0) })
+                if (order.size > 1) list.addView(Ui.text(this, Loc.str(this, R.string.widget_order_hint), 12f, secondary = true))
+                order.forEachIndexed { i, id -> profiles.firstOrNull { it.id == id }?.let { list.addView(profileRow(it, i)) } }
             }
-            cb.setOnCheckedChangeListener { _, v ->
-                if (v) { if (p.id !in order) order.add(p.id) } else order.remove(p.id)
-                showOrder()
-            }
-            // tick, the profile's icon at text size, name + summary (a tap on the text ticks too)
-            val row = Ui.hbox(this).apply { gravity = android.view.Gravity.CENTER_VERTICAL }
-            row.addView(cb)
-            row.addView(Ui.profileIcon(this, p, marginStartDp = 4))
-            row.addView(Ui.text(this, p.name + "\n" + Describe.summary(this, p), 15f).apply { setOnClickListener { cb.toggle() } },
-                Ui.lp(0, weight = 1f).apply { marginStart = dp(8) })
-            list.addView(row)
-            rows.add(Triple(p, cb, row))
+            list.addView(Ui.text(this, Loc.str(this, R.string.widget_add_title), 14f, bold = true).apply { setPadding(0, dp(12), 0, 0) })
+            list.addView(Ui.tabBar(this, listOf(Store.tabName(this, 0), Store.tabName(this, 1)), tab, { i -> tab = i; render() }))
+            if (profiles.isEmpty()) list.addView(Ui.text(this, Loc.str(this, R.string.no_profiles), 14f, secondary = true))
+            profiles.filter { it.tab == tab && it.id !in order }.forEach { list.addView(profileRow(it, -1)) }
         }
-
-        val firstTicked = profiles.firstOrNull { it.id in current }?.tab
-        var tab = firstTicked
-            ?: 0 // a new widget starts on the left tab (own profiles)
-        val tabHolder = Ui.vbox(this)
-        fun showTab() {
-            tabHolder.removeAllViews()
-            tabHolder.addView(Ui.tabBar(this, listOf(Store.tabName(this, 0), Store.tabName(this, 1)), tab, { i -> tab = i; showTab() }))
-            rows.forEach { (p, _, v) -> v.visibility = if (p.tab == tab) android.view.View.VISIBLE else android.view.View.GONE }
-        }
-        showTab()
-        root.addView(tabHolder)
+        render()
         root.addView(list)
-        showOrder()
-        root.addView(orderBox)
 
         // switch widget only: one background behind the whole set
         var look = Store.widgetLook(this, widgetId)
@@ -128,7 +115,7 @@ class WidgetConfigActivity : Activity() {
             refreshLook()
         }
         val look0 = Triple(look.color, look.alpha, look.items)
-        fun changed(): Boolean = order.filter { id -> rows.any { it.first.id == id && it.second.isChecked } } != current.filter { id -> profiles.any { it.id == id } } ||
+        fun changed(): Boolean = order.toList() != current.filter { id -> profiles.any { it.id == id } } ||
             Triple(look.color, look.alpha, look.items) != look0
         root.addView(Ui.button(this, Loc.str(this, R.string.widget_open_app)) {
             if (!changed()) startActivity(Intent(this, MainActivity::class.java))
@@ -142,7 +129,7 @@ class WidgetConfigActivity : Activity() {
         buttons.addView(Ui.button(this, getString(android.R.string.cancel)) { finish() }, Ui.lp(0, weight = 1f))
         buttons.addView(
             Ui.button(this, Loc.str(this, R.string.decide)) {
-                val chosen = order.filter { id -> rows.any { it.first.id == id && it.second.isChecked } }
+                val chosen = order.toList()
                 if (chosen.isEmpty()) {
                     Ui.toast(this, Loc.str(this, R.string.widget_pick_none))
                 } else {

@@ -60,7 +60,7 @@
 
     <string name="duration_label">Auto release</string>
     <string name="duration_ask">Ask every time</string>
-    <string name="duration_none">No limit</string>
+    <string name="duration_none">Never</string>
     <string name="duration_30">30 minutes</string>
     <string name="duration_60">1 hour</string>
     <string name="duration_120">2 hours</string>
@@ -69,7 +69,7 @@
     <string name="duration_datetime">Pick a date and time (every time)</string>
     <string name="duration_time_every">Pick a time (every time)</string>
     <string name="start_label">Turn-on timing</string>
-    <string name="start_now">Right away</string>
+    <string name="start_now">Turn on now</string>
     <string name="start_ask">Ask every time</string>
     <string name="start_30">30 minutes later</string>
     <string name="start_60">1 hour later</string>
@@ -228,6 +228,7 @@
     <string name="err_timer">The timer could not turn a profile on (%1$s).</string>
     <string name="duration_free">Enter freely…</string>
     <string name="duration_free_title">Time until auto release</string>
+    <string name="duration_menu_hint">Choose when to release automatically</string>
     <string name="duration_free_hint">minutes (e.g. 90) or h:mm (e.g. 1:30)</string>
     <string name="duration_free_bad">Enter 1 minute to 7 days (10080 minutes) (e.g. 90 / 1:30).</string>
     <string name="current_mark_hint">✓ = current setting</string>
@@ -313,8 +314,9 @@
     <string name="sample_vib_bt">General sample</string>
     <string name="sample_mute_all">Always silent</string>
     <string name="sample_sleep">Sleeping (+ emergency)</string>
-    <string name="widget_order_title">Order</string>
+    <string name="widget_order_title">Selected (in this order)</string>
     <string name="widget_order_hint">In the order they were ticked. Change it with the arrows.</string>
+    <string name="widget_add_title">Profiles to add</string>
     <string name="look_hint">Icon, colours, shape and margins of the widget button.</string>
     <string name="look_edit">Edit the look</string>
     <string name="done">Done</string>

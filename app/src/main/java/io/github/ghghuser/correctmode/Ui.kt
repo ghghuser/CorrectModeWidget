@@ -436,6 +436,7 @@ object Flow {
                 })
             },
             onCancel = onDone,
+            subtitle = Loc.str(a, R.string.duration_menu_hint),
         ) { code ->
             when (code) {
                 Dur.ASK_TIME, Dur.ASK_DATETIME -> {
