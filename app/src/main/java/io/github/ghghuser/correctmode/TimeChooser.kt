@@ -9,8 +9,8 @@ import android.widget.LinearLayout
  * The profile edit screen, the question at turn-on and the notification "time" screen all show these rows,
  * in this order:
  *   [ask every time: edit screen only], now / none, history (newest first: the typed-in lengths),
- *   type it in, time of day, date and time.
- * The result is a code: [Dur.NONE] (now / none), [Dur.ASK], [Dur.ASK_TIME], [Dur.ASK_DATETIME] or minutes (> 0).
+ *   type it in, time of day.
+ * The result is a code: [Dur.NONE] (now / none), [Dur.ASK], [Dur.ASK_TIME] or minutes (> 0).
  */
 object TimeChooser {
     enum class Kind { START, RELEASE }
@@ -68,7 +68,6 @@ object TimeChooser {
             }
         })
         row(Dur.ASK_TIME, Loc.str(a, if (withAsk) (if (k == Kind.START) R.string.start_time_every else R.string.duration_time_every) else R.string.duration_time))
-        row(Dur.ASK_DATETIME, Loc.str(a, if (withAsk) (if (k == Kind.START) R.string.start_datetime_every else R.string.duration_datetime) else R.string.duration_datetime_row))
     }
 
     /** The rows in a dialog. [footer] adds views under the rows (the "do not ask again" tick). */
