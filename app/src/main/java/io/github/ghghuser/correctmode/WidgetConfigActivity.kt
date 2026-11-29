@@ -62,7 +62,7 @@ class WidgetConfigActivity : Activity() {
                 row.addView(Ui.profileIcon(this, p, marginStartDp = 4))
                 row.addView(Ui.text(this, p.name + "\n" + Describe.summary(this, p), 15f).apply { setOnClickListener { cb.toggle() } },
                     Ui.lp(0, weight = 1f).apply { marginStart = dp(8) })
-                if (pos >= 0 && order.size > 1) {
+                if (pos >= 0) {
                     fun arrow(text: String, desc: Int, show: Boolean, to: Int) = Ui.button(this, text) { order.add(to, order.removeAt(pos)); render() }.apply {
                         contentDescription = Loc.str(this@WidgetConfigActivity, desc, p.name) // the text is only an arrow: name the profile and the direction
                         minWidth = 0; minHeight = 0; isEnabled = show; alpha = if (show) 1f else 0.4f // the top row has no up arrow, the bottom row no down arrow: shown grey, columns stay aligned

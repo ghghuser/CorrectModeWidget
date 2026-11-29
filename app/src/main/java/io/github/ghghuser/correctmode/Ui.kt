@@ -267,11 +267,41 @@ object Ui {
     }
 
     fun choose(a: Activity, title: String, labels: List<String>, current: Int, cb: (Int) -> Unit) {
-        AlertDialog.Builder(a, R.style.AppDialogCompact)
+        AlertDialog.Builder(a)
             .setTitle(title)
             .setSingleChoiceItems(labels.toTypedArray(), current) { d, which -> cb(which); d.dismiss() }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
+    }
+
+    /**
+     * A pop-up with one tap row per entry (what setItems showed). Built from plain rows and not a ListView: a ListView takes all the
+     * width it is offered, so a short list got a wide empty strip right of the text; rows in a LinearLayout are as wide as the longest text.
+     */
+    fun pickList(a: Activity, title: String, labels: List<String>, withCancel: Boolean = false, onPick: (Int) -> Unit) {
+        val b = AlertDialog.Builder(a, R.style.AppDialogCompact).setTitle(title)
+        val ctx = b.context // the themed context of the dialog: its text colour (day / night)
+        val colors = ctx.obtainStyledAttributes(intArrayOf(android.R.attr.textColorPrimary))
+        val textColor = colors.getColorStateList(0)
+        colors.recycle()
+        val col = vbox(ctx)
+        var dialog: AlertDialog? = null
+        labels.forEachIndexed { i, label ->
+            col.addView(TextView(ctx).apply {
+                text = label
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                if (textColor != null) setTextColor(textColor)
+                minHeight = ctx.dp(52)
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(ctx.dp(24), ctx.dp(8), ctx.dp(24), ctx.dp(8))
+                setBackgroundResource(R.drawable.row_press)
+                isClickable = true
+                setOnClickListener { dialog?.dismiss(); onPick(i) }
+            }, lp())
+        }
+        b.setView(android.widget.ScrollView(ctx).apply { addView(col) })
+        if (withCancel) b.setNegativeButton(android.R.string.cancel, null)
+        dialog = b.show()
     }
 
     fun openAccessSettings(a: Activity) {
