@@ -22,10 +22,18 @@ object Dur {
     const val MAX_MINUTES = 10080
     const val ASK = -1
     const val NONE = 0
-    /** at turn-on, ask for the date and time of the auto release (not saved) */
-    const val ASK_DATETIME = -2
-    /** at turn-on, ask for the time of day of the auto release (today, or tomorrow if it has passed; not saved) */
+    /** at turn-on, ask for the time of day (today, or tomorrow if it has passed; not saved). -2 was "date and time", now removed. */
     const val ASK_TIME = -3
+
+    /**
+     * A stored / imported value made safe: the known codes and 1..MAX_MINUTES stay, anything else (the removed -2, junk) becomes
+     * [ASK] (ask every time). Never a short length by accident: that would release the quiet mode earlier than meant.
+     */
+    fun clean(d: Int): Int = when {
+        d == ASK || d == NONE || d == ASK_TIME -> d
+        d > 0 -> d.coerceAtMost(MAX_MINUTES)
+        else -> ASK
+    }
 }
 
 object Shape {
@@ -120,9 +128,9 @@ data class Profile(
     var mediaOnBt: Boolean = true,
     /** which Bluetooth devices count for [mediaOnBt]: BtMode.ALL_AUDIO or BtMode.EARPHONE_ONLY */
     var btScope: Int = BtMode.ALL_AUDIO,
-    /** Dur.ASK, Dur.NONE, Dur.ASK_TIME, Dur.ASK_DATETIME or minutes */
+    /** Dur.ASK, Dur.NONE, Dur.ASK_TIME or minutes */
     var duration: Int = Dur.ASK,
-    /** when to turn on after the tap: Dur.NONE = right away, Dur.ASK, Dur.ASK_TIME, Dur.ASK_DATETIME or minutes later */
+    /** when to turn on after the tap: Dur.NONE = right away, Dur.ASK, Dur.ASK_TIME or minutes later */
     var startDelay: Int = Dur.NONE,
     var emoji: String = "🔕",
     var imageFile: String? = null,
@@ -210,8 +218,8 @@ data class Profile(
             preset = o.optInt("pre", -1).coerceIn(-1, Patterns.COUNT - 1),
             mediaOnBt = o.optBoolean("mediaOnBt", true),
             btScope = o.optInt("bts", BtMode.ALL_AUDIO).coerceIn(BtMode.ALL_AUDIO, BtMode.EARPHONE_ONLY),
-            duration = o.optInt("duration", Dur.ASK),
-            startDelay = o.optInt("sdl", Dur.NONE),
+            duration = Dur.clean(o.optInt("duration", Dur.ASK)),
+            startDelay = Dur.clean(o.optInt("sdl", Dur.NONE)),
             emoji = o.optString("emoji", "🔕"),
             imageFile = if (o.has("imageFile")) o.optString("imageFile") else null,
             imageFileOn = if (o.has("imageFileOn")) o.optString("imageFileOn") else null,

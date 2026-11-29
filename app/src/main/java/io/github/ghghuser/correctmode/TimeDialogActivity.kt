@@ -37,7 +37,6 @@ class TimeDialogActivity : Activity() {
             when (code) {
                 Dur.NONE -> setExpiry(0L)
                 Dur.ASK_TIME -> Flow.pickTimeAt(this, {}) { setExpiry(it) }
-                Dur.ASK_DATETIME -> Flow.pickDateTimeAt(this, {}) { setExpiry(it) }
                 else -> setExpiry(System.currentTimeMillis() + code * 60_000L)
             }
         }

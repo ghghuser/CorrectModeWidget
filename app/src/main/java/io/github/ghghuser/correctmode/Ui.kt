@@ -2,7 +2,6 @@ package io.github.ghghuser.correctmode
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
@@ -334,7 +333,6 @@ object Ui {
         Dur.NONE -> Loc.str(ctx, R.string.start_now)
         Dur.ASK -> Loc.str(ctx, R.string.start_ask)
         Dur.ASK_TIME -> Loc.str(ctx, R.string.start_time_every)
-        Dur.ASK_DATETIME -> Loc.str(ctx, R.string.start_datetime_every)
         30 -> Loc.str(ctx, R.string.start_30)
         60 -> Loc.str(ctx, R.string.start_60)
         120 -> Loc.str(ctx, R.string.start_120)
@@ -345,7 +343,6 @@ object Ui {
         Dur.ASK -> Loc.str(ctx, R.string.duration_ask)
         Dur.NONE -> Loc.str(ctx, R.string.duration_none)
         Dur.ASK_TIME -> Loc.str(ctx, R.string.duration_time_every)
-        Dur.ASK_DATETIME -> Loc.str(ctx, R.string.duration_datetime)
         30 -> Loc.str(ctx, R.string.duration_30)
         60 -> Loc.str(ctx, R.string.duration_60)
         120 -> Loc.str(ctx, R.string.duration_120)
@@ -408,7 +405,6 @@ object Flow {
             Dur.ASK -> ask(a, p, onDone)
             Dur.NONE -> go(a, p, 0L, onDone)
             Dur.ASK_TIME -> pickTime(a, p, onDone)
-            Dur.ASK_DATETIME -> pickDateTime(a, p, onDone)
             else -> go(a, p, rel(p, p.duration), onDone)
         }
     }
@@ -418,7 +414,6 @@ object Flow {
         when (p.startDelay) {
             Dur.ASK -> askStart(a, onDone, onPick)
             Dur.ASK_TIME -> pickTimeAt(a, onDone, onPick = onPick)
-            Dur.ASK_DATETIME -> pickDateTimeAt(a, onDone, onPick = onPick)
             else -> onPick(System.currentTimeMillis() + p.startDelay * 60_000L)
         }
     }
@@ -428,7 +423,6 @@ object Flow {
             when (code) {
                 Dur.NONE -> onPick(0L)
                 Dur.ASK_TIME -> pickTimeAt(a, onDone, onPick = onPick)
-                Dur.ASK_DATETIME -> pickDateTimeAt(a, onDone, onPick = onPick)
                 else -> onPick(System.currentTimeMillis() + code * 60_000L)
             }
         }
@@ -478,9 +472,9 @@ object Flow {
             subtitle = Loc.str(a, R.string.duration_menu_hint),
         ) { code ->
             when (code) {
-                Dur.ASK_TIME, Dur.ASK_DATETIME -> {
+                Dur.ASK_TIME -> {
                     if (remember.isChecked) Ui.toast(a, Loc.str(a, R.string.ask_time_not_saved), true)
-                    if (code == Dur.ASK_TIME) pickTime(a, p, onDone) else pickDateTime(a, p, onDone)
+                    pickTime(a, p, onDone)
                 }
                 else -> pickDuration(code) // 0 = no limit, else minutes
             }
@@ -517,40 +511,6 @@ object Flow {
         )
         dlg.setOnDismissListener { if (!chosen) onDone() }
         dlg.show()
-    }
-
-    /** Date, then time of day: the auto release happens then. A date and time in the past is refused. */
-    private fun pickDateTime(a: Activity, p: Profile, onDone: () -> Unit) = pickDateTimeAt(a, onDone, plannedStart[p.id]) { go(a, p, it, onDone) }
-
-    fun pickDateTimeAt(a: Activity, onDone: () -> Unit, from: Long? = null, onPick: (Long) -> Unit) {
-        val now = Calendar.getInstance().apply { if (from != null) timeInMillis = from }
-        var chosen = false
-        val date = DatePickerDialog(a, { _, y, mo, d ->
-            chosen = true
-            var timeChosen = false
-            val dlg = TimePickerDialog(a, { _, h, m ->
-                timeChosen = true
-                val c = Calendar.getInstance().apply {
-                    set(y, mo, d, h, m, 0); set(Calendar.MILLISECOND, 0)
-                }
-                // a time that does not exist (the hour skipped when the clock goes forward) is moved by Calendar to another
-                // time: do not turn on with a deadline the user did not pick
-                if (c.get(Calendar.YEAR) != y || c.get(Calendar.MONTH) != mo || c.get(Calendar.DAY_OF_MONTH) != d ||
-                    c.get(Calendar.HOUR_OF_DAY) != h || c.get(Calendar.MINUTE) != m
-                ) {
-                    Ui.toast(a, Loc.str(a, R.string.duration_datetime_invalid), true)
-                    onDone()
-                } else if (c.timeInMillis <= (from ?: System.currentTimeMillis()) + 1000) {
-                    Ui.toast(a, Loc.str(a, R.string.duration_datetime_past), true)
-                    onDone()
-                } else onPick(c.timeInMillis)
-            }, (now.get(Calendar.HOUR_OF_DAY) + 1) % 24, 0, android.text.format.DateFormat.is24HourFormat(a))
-            dlg.setOnDismissListener { if (!timeChosen) onDone() }
-            dlg.show()
-        }, now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH))
-        date.datePicker.minDate = now.timeInMillis - 1000
-        date.setOnDismissListener { if (!chosen) onDone() }
-        date.show()
     }
 
     private fun go(a: Activity, p: Profile, expiresAt: Long, onDone: () -> Unit) {
