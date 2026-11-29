@@ -40,13 +40,10 @@ object Store {
      */
     fun recent(ctx: Context, key: String): List<Int> =
         (sp(ctx).getString(key, "") ?: "").split(',').mapNotNull { it.toIntOrNull() }
-            .filter { it in 1..Dur.MAX_MINUTES && it !in FIXED_ROWS }.distinct().take(RECENT_MAX)
-
-    /** The lengths that already have a fixed row in the dialogs: they are not kept in the history (it would hide them there). */
-    private val FIXED_ROWS = setOf(30, 60, 120)
+            .filter { it in 1..Dur.MAX_MINUTES }.distinct().take(RECENT_MAX)
 
     fun addRecent(ctx: Context, key: String, minutes: Int) {
-        if (minutes !in 1..Dur.MAX_MINUTES || minutes in FIXED_ROWS) return
+        if (minutes !in 1..Dur.MAX_MINUTES) return
         saveRecent(ctx, key, listOf(minutes) + recent(ctx, key).filter { it != minutes })
     }
 

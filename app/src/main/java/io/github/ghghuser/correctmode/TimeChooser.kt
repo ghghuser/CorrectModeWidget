@@ -8,14 +8,12 @@ import android.widget.LinearLayout
  * The one list of choices for "when to turn on" (START) and "when to release" (RELEASE).
  * The profile edit screen, the question at turn-on and the notification "time" screen all show these rows,
  * in this order:
- *   [ask every time: edit screen only], now / no limit, history (newest first), 30 min / 1 h / 2 h,
+ *   [ask every time: edit screen only], now / none, history (newest first: the typed-in lengths),
  *   type it in, time of day, date and time.
- * The result is a code: [Dur.NONE] (now / no limit), [Dur.ASK], [Dur.ASK_TIME], [Dur.ASK_DATETIME] or minutes (> 0).
+ * The result is a code: [Dur.NONE] (now / none), [Dur.ASK], [Dur.ASK_TIME], [Dur.ASK_DATETIME] or minutes (> 0).
  */
 object TimeChooser {
     enum class Kind { START, RELEASE }
-
-    private val FIXED = listOf(30, 60, 120)
 
     /** turn-on and release keep separate histories of typed-in lengths */
     private fun recentKey(k: Kind) = if (k == Kind.START) Store.RECENT_START else Store.RECENT_RELEASE
@@ -43,10 +41,10 @@ object TimeChooser {
         if (withAsk) row(Dur.ASK, label(a, k, Dur.ASK))
         row(Dur.NONE, label(a, k, Dur.NONE))
 
-        // history: typed-in lengths (the fixed ones are not stored), long press = delete
+        // history: typed-in lengths (there are no fixed 30 min / 1 h / 2 h rows: a typed-in length is kept here), long press = delete
         val key = recentKey(k)
-        val hist = Store.recent(a, key).filter { it !in FIXED }
-        val extra = if (withAsk && current != null && current > 0 && current !in FIXED && current !in hist) listOf(current) else emptyList()
+        val hist = Store.recent(a, key)
+        val extra = if (withAsk && current != null && current > 0 && current !in hist) listOf(current) else emptyList()
         for (m in extra + hist) {
             box.addView(Ui.button(a, mark(m, label(a, k, m))) { Store.addRecent(a, key, m); onPick(m) }.apply {
                 if (m in hist) setOnLongClickListener {
@@ -61,7 +59,6 @@ object TimeChooser {
         }
         if (hist.isNotEmpty()) box.addView(Ui.text(a, Loc.str(a, R.string.recent_delete_hint), 11f, secondary = true))
 
-        for (m in FIXED) row(m, label(a, k, m))
         box.addView(Ui.button(a, Loc.str(a, R.string.duration_free)) {
             Ui.promptText(a, Loc.str(a, if (k == Kind.START) R.string.start_free_title else R.string.duration_free_title),
                 Loc.str(a, R.string.duration_free_hint), "", 6, numeric = true, onCancel = onCancel) { text ->
@@ -77,11 +74,12 @@ object TimeChooser {
     /** The rows in a dialog. [footer] adds views under the rows (the "do not ask again" tick). */
     fun show(
         a: Activity, title: String, k: Kind, current: Int?, withAsk: Boolean,
-        footer: ((LinearLayout) -> Unit)? = null, onCancel: () -> Unit = {}, onPick: (Int) -> Unit,
+        footer: ((LinearLayout) -> Unit)? = null, onCancel: () -> Unit = {}, subtitle: String? = null, onPick: (Int) -> Unit,
     ) {
         val box = Ui.vbox(a).apply { setPadding(a.dp(16), a.dp(8), a.dp(16), 0) }
         var dialog: AlertDialog? = null
-        rows(a, box, k, current, withAsk, { dialog?.dismiss(); onCancel() }, { dialog?.dismiss(); show(a, title, k, current, withAsk, footer, onCancel, onPick) }) { code ->
+        if (subtitle != null) box.addView(Ui.text(a, subtitle, 13f, secondary = true).apply { setPadding(0, 0, 0, a.dp(4)) })
+        rows(a, box, k, current, withAsk, { dialog?.dismiss(); onCancel() }, { dialog?.dismiss(); show(a, title, k, current, withAsk, footer, onCancel, subtitle, onPick) }) { code ->
             dialog?.dismiss(); onPick(code)
         }
         footer?.invoke(box)

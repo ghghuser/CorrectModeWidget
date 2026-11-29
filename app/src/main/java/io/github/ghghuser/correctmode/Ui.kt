@@ -76,24 +76,33 @@ object Ui {
         }
 
     /** Two (or more) tabs. Long press = rename (when onLong is given). */
+    /**
+     * A segmented control: one rounded outline around all segments, thin dividers between them, the chosen segment filled
+     * (a long press on a segment = [onLong]). Used for the tab rows (own / templates, off / on, ...).
+     */
     fun tabBar(ctx: Context, names: List<String>, selected: Int, onSelect: (Int) -> Unit, onLong: ((Int) -> Unit)? = null): LinearLayout {
-        val row = hbox(ctx)
+        val outer = hbox(ctx).apply { setPadding(ctx.dp(3), ctx.dp(6), ctx.dp(3), ctx.dp(6)) }
+        val seg = hbox(ctx).apply {
+            background = GradientDrawable().apply { cornerRadius = ctx.dp(12).toFloat(); setStroke(ctx.dp(1), 0x66808080) }
+            clipToOutline = true // the filled segment follows the rounded corners
+        }
         names.forEachIndexed { i, n ->
             val on = i == selected
-            row.addView(text(ctx, n, 15f, bold = on).apply {
+            if (i > 0) seg.addView(View(ctx).apply { setBackgroundColor(0x66808080) }, lp(ctx.dp(1), ViewGroup.LayoutParams.MATCH_PARENT))
+            seg.addView(text(ctx, n, 15f, bold = on).apply {
                 gravity = Gravity.CENTER
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
+                minHeight = ctx.dp(44)
                 setPadding(ctx.dp(8), ctx.dp(10), ctx.dp(8), ctx.dp(10))
-                background = GradientDrawable().apply {
-                    cornerRadius = ctx.dp(12).toFloat()
-                    if (on) { setColor(0x331F6FEB); setStroke(ctx.dp(2), 0xFF1F6FEB.toInt()) } else setStroke(ctx.dp(1), 0x55808080)
-                }
+                if (on) setBackgroundColor(0x441F6FEB)
+                isSelected = on
                 setOnClickListener { onSelect(i) }
                 if (onLong != null) setOnLongClickListener { onLong(i); true }
-            }, lp(0, weight = 1f).apply { setMargins(ctx.dp(3), ctx.dp(6), ctx.dp(3), ctx.dp(6)) })
+            }, lp(0, weight = 1f))
         }
-        return row
+        outer.addView(seg, lp(ViewGroup.LayoutParams.MATCH_PARENT))
+        return outer
     }
 
     fun promptText(
@@ -436,6 +445,7 @@ object Flow {
                 })
             },
             onCancel = onDone,
+            subtitle = Loc.str(a, R.string.duration_menu_hint),
         ) { code ->
             when (code) {
                 Dur.ASK_TIME, Dur.ASK_DATETIME -> {
