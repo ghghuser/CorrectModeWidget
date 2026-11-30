@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.provider.Settings
@@ -273,6 +274,39 @@ object Ui {
             .show()
     }
 
+    /** A small (i) that opens [text] in a pop-up: help text kept off the screen until it is wanted. */
+    fun infoButton(a: Activity, text: String): TextView = text(a, "ⓘ", 20f, secondary = true).apply {
+        gravity = Gravity.CENTER
+        minWidth = a.dp(44); minHeight = a.dp(44)
+        contentDescription = Loc.str(a, R.string.info_desc)
+        isClickable = true
+        setOnClickListener { AlertDialog.Builder(a).setMessage(text).setPositiveButton(android.R.string.ok, null).show() }
+    }
+
+    /**
+     * Auto start / auto release / timers need "alarms and reminders". Without it they can be minutes late: say so before it is used.
+     * [onContinue] = go on anyway (also when the permission is there or the warning was switched off), [onAbort] = do not.
+     */
+    fun warnExactAlarm(a: Activity, onContinue: () -> Unit, onAbort: () -> Unit) {
+        val prefs = a.getSharedPreferences("ui", Context.MODE_PRIVATE)
+        if (Scheduler.canExact(a) || prefs.getBoolean("exact_warn_off", false)) { onContinue(); return }
+        val dont = android.widget.CheckBox(a).apply { text = Loc.str(a, R.string.exact_warn_dont) }
+        val box = vbox(a).apply { setPadding(a.dp(20), a.dp(8), a.dp(20), 0); addView(dont) }
+        AlertDialog.Builder(a)
+            .setMessage(Loc.str(a, R.string.exact_warn_msg))
+            .setView(box)
+            .setPositiveButton(Loc.str(a, R.string.exact_warn_continue)) { _, _ ->
+                if (dont.isChecked) prefs.edit().putBoolean("exact_warn_off", true).apply()
+                onContinue()
+            }
+            .setNeutralButton(Loc.str(a, R.string.exact_warn_open)) { _, _ ->
+                try { a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.packageName))) } catch (e: Exception) { toast(a, e.javaClass.simpleName, true) }
+                onAbort()
+            }
+            .setOnCancelListener { onAbort() }
+            .show()
+    }
+
     /** Width of a pop-up with a column of buttons: up to [maxDp], never wider than 90 percent of the screen. Height follows the content. */
     fun fitDialogWidth(a: Activity, d: android.app.Dialog, maxDp: Int = 320) {
         val w = minOf(a.dp(maxDp), (a.resources.displayMetrics.widthPixels * 0.9f).toInt())
@@ -501,6 +535,15 @@ object Flow {
     }
 
     private fun go(a: Activity, p: Profile, expiresAt: Long, onDone: () -> Unit) {
+        // an auto release or a planned start needs the exact alarm permission: warn first (the choice is not lost: abort = nothing is turned on)
+        if ((expiresAt > 0L || (plannedStart[p.id] ?: 0L) > 0L) && !Scheduler.canExact(a)) {
+            Ui.warnExactAlarm(a, { goNow(a, p, expiresAt, onDone) }, { plannedStart.remove(p.id); onDone() })
+            return
+        }
+        goNow(a, p, expiresAt, onDone)
+    }
+
+    private fun goNow(a: Activity, p: Profile, expiresAt: Long, onDone: () -> Unit) {
         // "turn on later": only the plan is saved now; Schedules turns the profile on at that time
         val at = plannedStart.remove(p.id) ?: 0L
         if (at > 0L) {

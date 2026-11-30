@@ -47,8 +47,9 @@ class SettingsActivity : Activity() {
         addGeneral()
         addTabs()
         addBackup()
+        addHelp()
         addTerms()
-        addDiagnostics()
+        if (getSharedPreferences("ui", MODE_PRIVATE).getBoolean("diag_visible", false)) addDiagnostics() // hidden by default
     }
 
     // ---- permissions ----------------------------------------------------------------------
@@ -175,9 +176,26 @@ class SettingsActivity : Activity() {
 
     // ---- terms / diagnostics --------------------------------------------------------------
 
+    /** How the two widgets work (moved here from the main screen). */
+    private fun addHelp() {
+        val card = Ui.card(this)
+        card.addView(Ui.text(this, s(R.string.help_title), 16f, bold = true))
+        card.addView(Ui.text(this, s(R.string.help_toggle), 13f))
+        card.addView(Ui.text(this, s(R.string.help_switch), 13f).apply { setPadding(0, dp(6), 0, 0) })
+        content.addView(card)
+    }
+
     private fun addTerms() {
         val card = Ui.card(this)
-        card.addView(Ui.text(this, s(R.string.terms_title), 16f, bold = true))
+        // the diagnostics are hidden; a long press on this title shows / hides them (for finding a fault)
+        card.addView(Ui.text(this, s(R.string.terms_title), 16f, bold = true).apply {
+            setOnLongClickListener {
+                val prefs = getSharedPreferences("ui", MODE_PRIVATE)
+                prefs.edit().putBoolean("diag_visible", !prefs.getBoolean("diag_visible", false)).apply()
+                rebuild()
+                true
+            }
+        })
         card.addView(Ui.text(this, s(R.string.terms_body), 13f))
         content.addView(card)
         val lic = Ui.card(this)

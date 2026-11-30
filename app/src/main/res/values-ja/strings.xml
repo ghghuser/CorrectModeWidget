@@ -92,12 +92,19 @@
     <string name="perm_notif_hint">「オン中」の通知と解除ボタンの表示に必要</string>
     <string name="perm_bt">Bluetooth(付近のデバイス)</string>
     <string name="perm_bt_hint">イヤホンの検出と、車載機器との区別に必要</string>
-    <string name="perm_alarm">正確なアラーム(自動解除)</string>
-    <string name="perm_alarm_hint">許可がないと、自動解除が数分遅れることがある</string>
+    <string name="perm_alarm">正確なアラーム(自動起動・解除・タイマー)</string>
+    <string name="perm_alarm_hint">許可がないと、自動起動・自動解除・タイマーが数分遅れることがある</string>
+    <string name="exact_warn_msg">「アラームとリマインダーの設定を許可」がオフ。自動起動・自動解除・タイマーが数分遅れることがある</string>
+    <string name="exact_warn_continue">このまま続ける</string>
+    <string name="exact_warn_open">設定を開く</string>
+    <string name="exact_warn_dont">(今後、尋ねない)</string>
+    <string name="info_desc">説明</string>
+    <string name="help_title">ヘルプ</string>
+    <string name="help_toggle">トグル(1x1): プロファイル1つのオン/オフ。複数選ぶと、タップのたびに順番に切り替わり、最後でオフ</string>
+    <string name="help_switch">切り替え: ボタンが並ぶ。広げると段に折り返し。使用中以外はグレー</string>
 
     <string name="profiles_title">プロファイル</string>
     <string name="profiles_hint">プロファイル = 「マナーモード」と「DND」の組み合わせ1つ。それぞれウィジェットのボタンにできる</string>
-    <string name="widget_howto">ホーム画面を長押し → ウィジェット → CorrectMode。\n・トグル(1x1): プロファイル1つのオン/オフ。複数選ぶと、タップのたびに順番に切り替わり、最後でオフ\n・切り替え: ボタンが並ぶ。広げると段に折り返し。使用中以外はグレー</string>
     <string name="widget_toggle_title">CorrectMode トグル</string>
     <string name="widget_switch_title">CorrectMode 切り替え</string>
     <string name="widget_toggle_desc">プロファイル1つ:タップでオン/オフ。</string>
@@ -210,9 +217,9 @@
     <string name="val_on">鳴る</string>
     <string name="val_vib">振動のみ</string>
     <string name="val_none">鳴らない</string>
-    <string name="val_bt">イヤホン接続中だけ鳴る</string>
+    <string name="val_bt">BT接続中だけ鳴る</string>
     <string name="matrix_title">[現在の設定で音が鳴るもの]</string>
-    <string name="legend">上の段: 📞通話 💬メッセージ 📣通知音 🎵音楽・動画 ⏰アラーム 🔧操作音\n下の段: ✅鳴る 📳振動のみ ✖鳴らない 🎧イヤホン接続中だけ</string>
+    <string name="legend">"📞通話  💬メッセージ  📣通知音  🎵音楽・動画  ⏰アラーム  🔧操作音\n✅鳴る  📳振動のみ  ✖鳴らない  🎧BT接続中だけ"</string>
     <string name="opt_tap_vibe">ウィジェットで切り替えたとき短く振動(オン=1回、オフ=2回)。端末の「アラームのバイブレーション」がオンのときだけ振動</string>
     <string name="sched_title">タイマー(自動でオンにする)</string>
     <string name="sched_enable">決めた時刻に自動でオンにする</string>
@@ -232,7 +239,7 @@
     <string name="recent_delete_hint">長押しで履歴から削除</string>
     <string name="recent_delete_confirm">履歴から削除: %1$s</string>
     <string name="start_free_title">オンにするまでの時間</string>
-    <string name="ask_dont_again">もう尋ねない</string>
+    <string name="ask_dont_again">今後、尋ねない</string>
     <string name="ask_dont_again_confirm">今後は「%1$s」で自動解除し、この質問を出さなくする。\n変更は、プロファイル編集画面の「自動でオフ」でいつでも「毎回選ぶ」に戻せる。続ける?</string>
     <string name="ask_time_not_saved">指定時刻は保存不可(今回だけ使用)</string>
     <string name="main_hint">アイコンをタップ=オン/オフ ・ カードをタップ=編集 ・ 長押し=メニュー</string>
@@ -240,8 +247,8 @@
     <string name="menu_copy">コピーを作る</string>
     <string name="copy_suffix">(コピー)</string>
     <string name="add_choose_title">プロファイルを追加</string>
-    <string name="add_wizard">質問に答えながら作成</string>
-    <string name="add_manual">自分で詳細に作成</string>
+    <string name="add_wizard">診断風に作成</string>
+    <string name="add_manual">新規作成</string>
     <string name="color_transparent">なし</string>
     <string name="color_custom">自由な色</string>
     <string name="picker_title">色を選ぶ</string>
@@ -256,7 +263,6 @@
     <string name="diag_perf_edit">直近の編集画面の表示時間(概算): %1$d ms</string>
     <string name="diag_perf_check">直近の一覧画面、状態確認: %1$d ms</string>
     <string name="diag_perf_list">直近の一覧画面、一覧の作成: %1$d ms</string>
-    <string name="wiz_skip">スキップして自分で設定</string>
     <string name="wiz_back">戻る</string>
     <string name="wiz_next">次へ</string>
     <string name="wiz_name_default">新しいプロファイル</string>
@@ -356,10 +362,11 @@
     <string name="wiz_q_vib">着信時や通知時に振動はいる?</string>
     <string name="wiz_q_bt">Bluetooth音声機器の使用中、その機器で聞く?</string>
     <string name="wiz_q_bt_which">対象は?</string>
+    <string name="wiz_bt_all_btn">すべての\nBluetooth\n音声機器</string>
     <string name="wiz_q_allow">静かにしたいとき、聞こえてもいい音は?</string>
     <string name="wiz_calls">通話(着信音、バイブ)</string>
-    <string name="wiz_row_apps_only">特定のアプリだけ</string>
-    <string name="wiz_apps_only_note">端末の設定を開く(全プロファイル共通)</string>
+    <string name="wiz_row_apps_only">特定のアプリを許可する\n(全プロファイル共通)</string>
+    <string name="wiz_apps_open">DND(モード)の端末設定を開く</string>
     <string name="wiz_muted_ask">着信音も振動もなしのため、通話とメッセージは選択不可。振動の答えを変更する?</string>
     <string name="wiz_muted_change">変更する</string>
     <string name="wiz_exists">同じ内容のプロファイルあり(作成しない)</string>
@@ -399,14 +406,14 @@
     <string name="wiz_auto_off">自動でオフ</string>
     <string name="wiz_do">する</string>
     <string name="wiz_dont">しない</string>
-    <string name="wiz_q_restore">オフしたとき、マナーモードとDNDをオンにする前の状態へ戻す?</string>
+    <string name="wiz_q_restore">オフにしたとき、マナーモードとDNDをオンにする前の状態へ戻す?</string>
     <string name="wiz_restore_yes">はい\n復元(既定)</string>
     <string name="wiz_restore_no">いいえ\nどちらも解除</string>
     <string name="wiz_restore_yes_short">はい、復元</string>
     <string name="wiz_restore_no_short">いいえ、どちらも解除</string>
-    <string name="wiz_q_vol">オフしたとき、音量はどうする?</string>
+    <string name="wiz_q_vol">オフにしたとき、\n音量はどうする?</string>
     <string name="wiz_vol_keep">そのまま\n(既定)</string>
-    <string name="wiz_vol_back">オンにする前の音量に戻す</string>
+    <string name="wiz_vol_back">オンにする前の\n音量に戻す</string>
     <string name="wiz_vol_pick">戻す音量を決める</string>
     <string name="wiz_profiles">プロファイル</string>
     <string name="wiz_pick_hint">タップで選択 / 長押しで名前を変更</string>
