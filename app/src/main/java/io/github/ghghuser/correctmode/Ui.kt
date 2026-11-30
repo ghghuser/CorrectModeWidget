@@ -170,7 +170,7 @@ object Ui {
         }
         for (r in Describe.matrix(p)) {
             val col = vbox(ctx).apply { gravity = Gravity.CENTER_HORIZONTAL }
-            col.addView(text(ctx, r.emoji, 15f).apply { gravity = Gravity.CENTER })
+            col.addView(text(ctx, r.emoji + r.badge, 15f).apply { gravity = Gravity.CENTER })
             col.addView(text(ctx, r.cell.mark, 15f).apply { gravity = Gravity.CENTER })
             row.addView(col, lp(ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(8) })
         }
@@ -232,7 +232,7 @@ object Ui {
         for (r in Describe.matrix(p)) {
             val row = hbox(ctx).apply { gravity = Gravity.TOP }
             row.addView(text(ctx, r.emoji, 13f).apply { gravity = Gravity.CENTER }, lp(ctx.dp(28)))
-            row.addView(text(ctx, Loc.str(ctx, r.labelRes) + ": " + r.cell.mark + " " + Loc.str(ctx, r.cell.textRes), 13f), lp(0, weight = 1f))
+            row.addView(text(ctx, Loc.str(ctx, r.labelRes) + r.badge + ": " + r.cell.mark + " " + Loc.str(ctx, r.cell.textRes), 13f), lp(0, weight = 1f))
             box.addView(row)
         }
         return box

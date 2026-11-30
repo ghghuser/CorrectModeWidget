@@ -62,7 +62,11 @@ object Describe {
         BT("🎧", R.string.val_bt),
     }
 
-    class Row(val emoji: String, val labelRes: Int, val cell: Cell)
+    /** [badge]: what narrows the source (calls / messages from starred contacts = ⭐, from contacts = 👤, anyone = none). */
+    class Row(val emoji: String, val labelRes: Int, val cell: Cell, val badge: String = "")
+
+    /** The mark of a sender filter (0 none, 1 anyone, 2 contacts, 3 starred); empty for "anyone". */
+    fun sendersBadge(who: Int): String = when (who) { 3 -> "⭐"; 2 -> "👤"; else -> "" }
 
     /**
      * Which of the usual sources can make a sound / vibrate while the profile is ON.
@@ -92,12 +96,13 @@ object Describe {
             else -> Cell.NONE
         }
         return listOf(
-            Row("📞", R.string.label_calls, calls), Row("💬", R.string.label_messages, msgs),
+            Row("📞", R.string.label_calls, calls, if (pri && calls != Cell.NONE) sendersBadge(p.calls) else ""),
+            Row("💬", R.string.label_messages, msgs, if (pri && msgs != Cell.NONE) sendersBadge(p.messages) else ""),
             Row("📣", R.string.label_notif, notif), Row("🎵", R.string.label_media, media),
             Row("⏰", R.string.label_alarm, alarm), Row("🔧", R.string.label_system, system),
         )
     }
 
     /** One compact line for the profile card, e.g. "📞📳 💬📳 📣✖ 🎵✖ ⏰✖ 🔧✖". */
-    fun chips(p: Profile): String = matrix(p).joinToString("  ") { it.emoji + it.cell.mark }
+    fun chips(p: Profile): String = matrix(p).joinToString("  ") { it.emoji + it.badge + it.cell.mark }
 }
