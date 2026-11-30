@@ -154,7 +154,7 @@ class MainActivity : Activity() {
 
     private fun addProfiles() {
         val head = Ui.hbox(this)
-        head.addView(Ui.text(this, s(R.string.profiles_title), 18f, bold = true), Ui.lp())
+        head.addView(Ui.text(this, s(R.string.profiles_title), 18f, bold = true), Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT))
         head.addView(Ui.infoButton(this, s(R.string.profiles_hint)))
         head.addView(View(this), Ui.lp(0, weight = 1f))
         // the templates tab is read-only: new profiles always go to the left tab, so the button is greyed there.

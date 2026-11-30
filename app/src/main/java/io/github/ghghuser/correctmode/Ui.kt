@@ -300,7 +300,7 @@ object Ui {
                 onContinue()
             }
             .setNeutralButton(Loc.str(a, R.string.exact_warn_open)) { _, _ ->
-                try { a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.packageName))) } catch (e: Exception) { toast(a, e.javaClass.simpleName, true) }
+                try { a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { toast(a, e.javaClass.simpleName, true) }
                 onAbort()
             }
             .setOnCancelListener { onAbort() }
@@ -537,7 +537,16 @@ object Flow {
     private fun go(a: Activity, p: Profile, expiresAt: Long, onDone: () -> Unit) {
         // an auto release or a planned start needs the exact alarm permission: warn first (the choice is not lost: abort = nothing is turned on)
         if ((expiresAt > 0L || (plannedStart[p.id] ?: 0L) > 0L) && !Scheduler.canExact(a)) {
-            Ui.warnExactAlarm(a, { goNow(a, p, expiresAt, onDone) }, { plannedStart.remove(p.id); onDone() })
+            Ui.warnExactAlarm(a, {
+                // the time was worked out before the dialog: if it has passed while the dialog was open, do not turn on with an expired end
+                val now = System.currentTimeMillis()
+                val planned = plannedStart[p.id] ?: 0L
+                if (expiresAt in 1L..(now + 1000) || planned in 1L..(now + 1000)) {
+                    plannedStart.remove(p.id)
+                    Ui.toast(a, Loc.str(a, R.string.duration_datetime_past), true)
+                    onDone()
+                } else goNow(a, p, expiresAt, onDone)
+            }, { plannedStart.remove(p.id); onDone() })
             return
         }
         goNow(a, p, expiresAt, onDone)
