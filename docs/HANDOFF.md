@@ -101,6 +101,8 @@
 
 - 2026-11-29 追記: ウィジェット設定の▲▼は端でも非表示にせずグレー表示。ポップアップは文字幅に合わせる(`AppDialogCompact`、リスト式は `Ui.pickList`)。ウィジェットタップ時のメニューもアプリのテーマ色(`TapTheme` に `alertDialogTheme`)。自動でオン/オフの「毎回」系は「毎回 選ぶ」「毎回 時刻を指定」のみ(日時指定は廃止。時刻指定=次のその時刻まで)
 
+- 2026-11-30 追記: ポップアップは固定幅(`Ui.fitDialogWidth`、最大320dp)。リスト式の選択は `Ui.pickList`(ボタンの縦並び)。ウィジェットタップ側の `TapTheme` にも `buttonStyle`。一覧のチップ上段に通話/メッセージの相手の印(⭐スター付き・👤連絡先)。ja のパターン名は「+」の左右に空白なし(例: 着信音+通知フィルタ+BTすべて)。改善案はユーザーが一任(2026-11-30)
+
 ## 13. 環境メモ(作業のつまずき対策)
 - リポジトリがセッションに無いとき: `mcp__claude-code-remote__add_repo`(access=push)→ `git clone --depth 1 https://github.com/ghghuser/correctmodewidget /home/claude/correctmodewidget`(タイムアウトは長めに)→ `register_repo_root`。最初は `gh` の認証が無効なことがある(add_repo 後に `gh api` が使える)
 - 浅いclone では `git show <sha>` の差分が「全ファイル追加」に見える。`git apply -R` で逆適用しない(Store.kt が丸ごと消えかけた)。手で戻す
