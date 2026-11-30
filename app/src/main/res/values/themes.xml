@@ -34,12 +34,9 @@
         <item name="android:textColorSecondary">#43567A</item>
     </style>
 
-    <!-- Pop-ups that are a plain list of choices: as wide as their text, not the system minimum width (about 80 to 90 percent of the
-         screen), which left a wide empty strip right of the text. Parent = AppDialog, so the day / night colours come along. -->
-    <style name="AppDialogCompact" parent="AppDialog">
-        <item name="android:windowMinWidthMajor">0%</item>
-        <item name="android:windowMinWidthMinor">0%</item>
-    </style>
+    <!-- Pop-ups with a column of buttons. The width is set in code (Ui.fitDialogWidth): a minimum width of 0 made them too narrow
+         (button text cut to "...", a scroll bar with room left). Parent = AppDialog, so the day / night colours come along. -->
+    <style name="AppDialogCompact" parent="AppDialog" />
 
     <!-- The profile wizard: a card floating over the main screen (see WizardActivity). -->
     <style name="WizardTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
@@ -67,5 +64,7 @@
         <!-- the widget tap menus: the app's card colours (they showed the system dialog look) -->
         <item name="android:alertDialogTheme">@style/AppDialog</item>
         <item name="android:timePickerDialogTheme">@style/AppDialog</item>
+        <!-- the buttons inside those menus: the app's buttons (they were the grey system buttons) -->
+        <item name="android:buttonStyle">@style/AppButton</item>
     </style>
 </resources>
