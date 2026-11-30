@@ -312,7 +312,7 @@ object Ui {
         })
         box.addView(dont, android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.END })
         dialog = AlertDialog.Builder(a, R.style.AppDialogCompact)
-            .setView(box)
+            .setView(android.widget.ScrollView(a).apply { addView(box) }) // scrolls: large text / split screen must not hide "continue"
             .setOnCancelListener { onAbort() }
             .show()
         fitDialogWidth(a, dialog)
