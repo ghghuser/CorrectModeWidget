@@ -49,6 +49,7 @@ class SettingsActivity : Activity() {
         addBackup()
         addHelp()
         addTerms()
+        addVersion()
         if (getSharedPreferences("ui", MODE_PRIVATE).getBoolean("diag_visible", false)) addDiagnostics() // hidden by default
     }
 
@@ -132,7 +133,6 @@ class SettingsActivity : Activity() {
     private fun addBackup() {
         val card = Ui.card(this)
         card.addView(Ui.text(this, s(R.string.backup_title), 16f, bold = true))
-        card.addView(Ui.text(this, s(R.string.backup_hint), 12f, secondary = true))
         card.addView(Ui.button(this, s(R.string.backup_export)) {
             try {
                 startActivityForResult(
@@ -149,6 +149,7 @@ class SettingsActivity : Activity() {
                 )
             } catch (e: Exception) { Ui.toast(this, e.javaClass.simpleName + ": " + e.message, true) }
         })
+        card.addView(Ui.text(this, s(R.string.backup_hint), 12f, secondary = true)) // under the last button: it explains both
         content.addView(card)
     }
 
@@ -204,10 +205,17 @@ class SettingsActivity : Activity() {
         content.addView(lic)
     }
 
+    /** The version stays visible when the diagnostics are hidden. */
+    private fun addVersion() {
+        val card = Ui.card(this)
+        card.addView(Ui.text(this, s(R.string.about_title), 16f, bold = true))
+        card.addView(Ui.text(this, s(R.string.diag_version, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER), 13f))
+        content.addView(card)
+    }
+
     private fun addDiagnostics() {
         val card = Ui.card(this)
         card.addView(Ui.text(this, s(R.string.diag_title), 16f, bold = true))
-        card.addView(Ui.text(this, s(R.string.diag_version, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER), 13f))
         val tapMs = Store.lastTapMs(this)
         if (tapMs >= 0) card.addView(Ui.text(this, s(R.string.diag_tap_ms, tapMs), 13f, secondary = true))
         card.addView(Ui.text(this, s(R.string.diag_vib_switches, VibSettings.label(this, VibSettings.ring(this)),

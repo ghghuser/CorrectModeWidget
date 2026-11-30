@@ -274,6 +274,12 @@ object Ui {
             .show()
     }
 
+    /** The title of a pop-up, centred (the system title is left aligned). */
+    fun centeredTitle(a: Activity, title: String): TextView = text(a, title, 20f, bold = true).apply {
+        gravity = Gravity.CENTER
+        setPadding(a.dp(24), a.dp(20), a.dp(24), a.dp(8))
+    }
+
     /** A small (i) that opens [text] in a pop-up: help text kept off the screen until it is wanted. */
     fun infoButton(a: Activity, text: String): TextView = text(a, "ⓘ", 20f, secondary = true).apply {
         gravity = Gravity.CENTER
@@ -291,20 +297,25 @@ object Ui {
         val prefs = a.getSharedPreferences("ui", Context.MODE_PRIVATE)
         if (Scheduler.canExact(a) || prefs.getBoolean("exact_warn_off", false)) { onContinue(); return }
         val dont = android.widget.CheckBox(a).apply { text = Loc.str(a, R.string.exact_warn_dont) }
-        val box = vbox(a).apply { setPadding(a.dp(20), a.dp(8), a.dp(20), 0); addView(dont) }
-        AlertDialog.Builder(a)
-            .setMessage(Loc.str(a, R.string.exact_warn_msg))
-            .setView(box)
-            .setPositiveButton(Loc.str(a, R.string.exact_warn_continue)) { _, _ ->
-                if (dont.isChecked) prefs.edit().putBoolean("exact_warn_off", true).apply()
-                onContinue()
-            }
-            .setNeutralButton(Loc.str(a, R.string.exact_warn_open)) { _, _ ->
-                try { a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { toast(a, e.javaClass.simpleName, true) }
-                onAbort()
-            }
+        val box = vbox(a).apply { setPadding(a.dp(20), a.dp(20), a.dp(20), a.dp(8)) }
+        var dialog: AlertDialog? = null
+        box.addView(text(a, Loc.str(a, R.string.exact_warn_msg), 15f).apply { gravity = Gravity.CENTER; setPadding(0, 0, 0, a.dp(8)) }, lp())
+        box.addView(button(a, Loc.str(a, R.string.exact_warn_open)) {
+            dialog?.dismiss()
+            try { a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { toast(a, e.javaClass.simpleName, true) }
+            onAbort()
+        })
+        box.addView(button(a, Loc.str(a, R.string.exact_warn_continue)) {
+            dialog?.dismiss()
+            if (dont.isChecked) prefs.edit().putBoolean("exact_warn_off", true).apply()
+            onContinue()
+        })
+        box.addView(dont, android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.END })
+        dialog = AlertDialog.Builder(a, R.style.AppDialogCompact)
+            .setView(android.widget.ScrollView(a).apply { addView(box) }) // scrolls: large text / split screen must not hide "continue"
             .setOnCancelListener { onAbort() }
             .show()
+        fitDialogWidth(a, dialog)
     }
 
     /** Width of a pop-up with a column of buttons: up to [maxDp], never wider than 90 percent of the screen. Height follows the content. */
@@ -318,7 +329,7 @@ object Ui {
         val box = vbox(a).apply { setPadding(a.dp(16), a.dp(8), a.dp(16), a.dp(8)) }
         var dialog: AlertDialog? = null
         labels.forEachIndexed { i, label -> box.addView(button(a, label) { dialog?.dismiss(); onPick(i) }) }
-        val b = AlertDialog.Builder(a, R.style.AppDialogCompact).setTitle(title).setView(android.widget.ScrollView(a).apply { addView(box) })
+        val b = AlertDialog.Builder(a, R.style.AppDialogCompact).setCustomTitle(centeredTitle(a, title)).setView(android.widget.ScrollView(a).apply { addView(box) })
         if (withCancel) b.setNegativeButton(android.R.string.cancel, null)
         dialog = b.show()
         fitDialogWidth(a, dialog)

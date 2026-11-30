@@ -94,10 +94,10 @@
     <string name="perm_bt_hint">イヤホンの検出と、車載機器との区別に必要</string>
     <string name="perm_alarm">正確なアラーム(自動起動・解除・タイマー)</string>
     <string name="perm_alarm_hint">許可がないと、自動起動・自動解除・タイマーが数分遅れることがある</string>
-    <string name="exact_warn_msg">「アラームとリマインダーの設定を許可」がオフ。自動起動・自動解除・タイマーが数分遅れることがある</string>
+    <string name="exact_warn_msg">「アラームとリマインダーの設定」が許可されていません。\n自動起動・自動解除・タイマーが遅れることがあります。</string>
     <string name="exact_warn_continue">このまま続ける</string>
     <string name="exact_warn_open">設定を開く</string>
-    <string name="exact_warn_dont">(今後、尋ねない)</string>
+    <string name="exact_warn_dont">今後、尋ねない</string>
     <string name="info_desc">説明</string>
     <string name="help_title">ヘルプ</string>
     <string name="help_toggle">トグル(1x1): プロファイル1つのオン/オフ。複数選ぶと、タップのたびに順番に切り替わり、最後でオフ</string>
@@ -158,6 +158,7 @@
 
     <string name="diag_title">診断</string>
     <string name="diag_version">CorrectMode v%1$s(ビルド #%2$d)</string>
+    <string name="about_title">バージョン情報</string>
     <string name="diag_no_error">エラーの記録なし</string>
     <string name="diag_last_error">直近のエラー:</string>
     <string name="diag_clear">消去</string>
@@ -184,7 +185,7 @@
     <string name="tab_default_1">テンプレート</string>
     <string name="tab_rename_title">タブ名を変更</string>
     <string name="tab_rename_hint">空欄で初期名に戻る</string>
-    <string name="tab_hint">タブ名は長押しで変更可。新しいプロファイルは、このタブに追加</string>
+    <string name="tab_hint">新しいプロファイルは左のタブに追加。</string>
     <string name="tab_empty">このタブにプロファイルなし</string>
     <string name="decide">決定</string>
     <string name="back">戻る</string>
@@ -242,7 +243,8 @@
     <string name="ask_dont_again">今後、尋ねない</string>
     <string name="ask_dont_again_confirm">今後は「%1$s」で自動解除し、この質問を出さなくする。\n変更は、プロファイル編集画面の「自動でオフ」でいつでも「毎回選ぶ」に戻せる。続ける?</string>
     <string name="ask_time_not_saved">指定時刻は保存不可(今回だけ使用)</string>
-    <string name="main_hint">アイコンをタップ=オン/オフ ・ カードをタップ=編集 ・ 長押し=メニュー</string>
+    <string name="main_hint">アイコンをタップ＝オン／オフ。長押し=メニュー。</string>
+    <string name="tab_rename_tip">タブ名は長押しで変更可。</string>
     <string name="menu_edit">編集</string>
     <string name="menu_copy">コピーを作る</string>
     <string name="copy_suffix">(コピー)</string>
@@ -360,7 +362,7 @@
     <string name="wiz_none">なし</string>
     <string name="wiz_q_sound">着信音と通知音はいる?</string>
     <string name="wiz_q_vib">着信時や通知時に振動はいる?</string>
-    <string name="wiz_q_bt">Bluetooth音声機器の使用中、その機器で聞く?</string>
+    <string name="wiz_q_bt">Bluetooth音声機器の使用中\nその機器で聞く?</string>
     <string name="wiz_q_bt_which">対象は?</string>
     <string name="wiz_bt_all_btn">すべての\nBluetooth\n音声機器</string>
     <string name="wiz_q_allow">静かにしたいとき、聞こえてもいい音は?</string>

@@ -249,7 +249,7 @@ class WizardActivity : Activity() {
         P_AUTO -> s(R.string.wiz_auto_on) + ": " + s(if (autoOn) R.string.wiz_do else R.string.wiz_dont) + " / " +
             s(R.string.wiz_auto_off) + ": " + s(if (autoOff) R.string.wiz_do else R.string.wiz_dont)
         P_RESTORE -> s(if (restore) R.string.wiz_restore_yes_short else R.string.wiz_restore_no_short)
-        else -> s(when (volMode) { VolMode.RESTORE_SAVED -> R.string.vol_saved; VolMode.FIXED -> R.string.wiz_vol_pick; else -> R.string.vol_off })
+        else -> s(when (volMode) { VolMode.RESTORE_SAVED -> R.string.wiz_vol_back; VolMode.FIXED -> R.string.wiz_vol_pick; else -> R.string.vol_off })
     }
 
     /** Small and faint, centred under the buttons: the oldest question at the bottom, an arrow up between two of them. */
@@ -398,7 +398,7 @@ class WizardActivity : Activity() {
         list.addView(check(s(R.string.allow_reminders), { rem }, { rem = it }))
         list.addView(check(s(R.string.allow_events), { evt }, { evt = it }))
         // apps: not a per-profile setting
-        list.addView(Ui.text(this, s(R.string.wiz_row_apps_only), 15f, bold = true).apply { setPadding(0, dp(GAP_DP), 0, 0) })
+        list.addView(Ui.text(this, s(R.string.wiz_row_apps_only), 15f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(GAP_DP), 0, 0) }, Ui.lp())
         list.addView(Ui.button(this, s(R.string.wiz_apps_open)) { Ui.openPrioritySettings(this) }, Ui.lp().apply { topMargin = dp(GAP_DP) })
         body.addView(list, Ui.lp().apply { topMargin = dp(GAP_DP) })
         val foot = small(s(R.string.wiz_list_foot)).apply { textSize = 11f; setTextColor(getColor(R.color.accent)) }

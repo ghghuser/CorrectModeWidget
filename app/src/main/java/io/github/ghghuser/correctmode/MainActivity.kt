@@ -178,7 +178,7 @@ class MainActivity : Activity() {
         // the tab and card hints sit behind the (i) beside the tabs
         val tabRow = Ui.hbox(this)
         tabRow.addView(tabs, Ui.lp(0, weight = 1f))
-        tabRow.addView(Ui.infoButton(this, s(if (tab == 1) R.string.tab_hint_presets else R.string.tab_hint) + "\n" + s(R.string.main_hint)))
+        tabRow.addView(Ui.infoButton(this, s(if (tab == 1) R.string.tab_hint_presets else R.string.tab_hint) + "\n" + s(R.string.main_hint) + "\n" + s(R.string.tab_rename_tip)))
         content.addView(tabRow)
         content.addView(Ui.text(this, s(R.string.legend), 11f, secondary = true).apply { setPadding(0, dp(4), 0, dp(2)) })
 
