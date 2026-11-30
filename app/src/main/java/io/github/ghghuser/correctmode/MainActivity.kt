@@ -154,7 +154,9 @@ class MainActivity : Activity() {
 
     private fun addProfiles() {
         val head = Ui.hbox(this)
-        head.addView(Ui.text(this, s(R.string.profiles_title), 18f, bold = true), Ui.lp(0, weight = 1f))
+        head.addView(Ui.text(this, s(R.string.profiles_title), 18f, bold = true), Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT))
+        head.addView(Ui.infoButton(this, s(R.string.profiles_hint)))
+        head.addView(View(this), Ui.lp(0, weight = 1f))
         // the templates tab is read-only: new profiles always go to the left tab, so the button is greyed there.
         // The app button background / text colour have no disabled state, so the grey look is set by alpha (same 0.4 as the wizard).
         head.addView(Ui.button(this, s(R.string.add)) { chooseHowToAdd() }.apply {
@@ -162,9 +164,8 @@ class MainActivity : Activity() {
             alpha = if (isEnabled) 1f else 0.4f
         })
         content.addView(head)
-        content.addView(Ui.text(this, s(R.string.profiles_hint), 12f, secondary = true))
 
-        content.addView(Ui.tabBar(this, listOf(Store.tabName(this, 0), Store.tabName(this, 1)), tab, { i ->
+        val tabs = Ui.tabBar(this, listOf(Store.tabName(this, 0), Store.tabName(this, 1)), tab, { i ->
             tab = i
             try { getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("tab", i).apply() } catch (e: Exception) { }
             rebuild()
@@ -173,16 +174,18 @@ class MainActivity : Activity() {
                 Store.setTabName(this, i, name)
                 rebuild()
             }
-        })
-        content.addView(Ui.text(this, s(if (tab == 1) R.string.tab_hint_presets else R.string.tab_hint), 11f, secondary = true))
-        content.addView(Ui.text(this, s(R.string.main_hint), 11f, secondary = true))
+        }
+        // the tab and card hints sit behind the (i) beside the tabs
+        val tabRow = Ui.hbox(this)
+        tabRow.addView(tabs, Ui.lp(0, weight = 1f))
+        tabRow.addView(Ui.infoButton(this, s(if (tab == 1) R.string.tab_hint_presets else R.string.tab_hint) + "\n" + s(R.string.main_hint)))
+        content.addView(tabRow)
         content.addView(Ui.text(this, s(R.string.legend), 11f, secondary = true).apply { setPadding(0, dp(4), 0, dp(2)) })
 
         val activeId = Store.state(this).activeId
         val list = Store.profiles(this).filter { it.tab == tab }
         if (list.isEmpty()) content.addView(Ui.text(this, s(R.string.tab_empty), 13f, secondary = true).apply { setPadding(0, dp(12), 0, dp(12)) })
         for (p in list) content.addView(profileCard(p, p.id == activeId))
-        content.addView(Ui.text(this, s(R.string.widget_howto), 12f, secondary = true))
     }
 
     /** A tap on the icon of a profile: same as a widget tap (greyed until the change has settled, the profile's tick). */

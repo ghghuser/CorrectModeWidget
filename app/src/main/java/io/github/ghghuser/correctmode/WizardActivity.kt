@@ -86,7 +86,7 @@ class WizardActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT) // fixed size
         val root = Ui.vbox(this).apply { setPadding(dp(SIDE_DP), dp(24), dp(SIDE_DP), dp(20)) }
-        stepText = Ui.text(this, "", 14f, secondary = true).apply { gravity = Gravity.CENTER }
+        stepText = Ui.text(this, "", 17f, secondary = true).apply { gravity = Gravity.CENTER }
         root.addView(stepText, Ui.lp())
         body = Ui.vbox(this)
         root.addView(ScrollView(this).apply { addView(body) }, Ui.lp(h = 0, weight = 1f).apply { topMargin = dp(4) })
@@ -327,10 +327,6 @@ class WizardActivity : Activity() {
         title(s(R.string.wiz_q_sound))
         answers3(sound) { a -> sound = a; render() }
         nav(sound != UNSET) { go(after(P_SOUND)) }
-        body.addView(Ui.button(this, s(R.string.wiz_skip)) {
-            startActivity(Intent(this, ProfileEditActivity::class.java).putExtra("tab", 0))
-            finish()
-        }, Ui.lp().apply { topMargin = dp(GAP_DP) })
     }
 
     private fun renderVib() {
@@ -371,7 +367,7 @@ class WizardActivity : Activity() {
         val on = bt == YES // greyed (the question too) until "yes" is chosen
         body.addView(label(s(R.string.wiz_q_bt_which), on), Ui.lp())
         addRow(
-            choice(s(R.string.bt_all), on && btScope == BtMode.ALL_AUDIO, on) { btScope = BtMode.ALL_AUDIO; render() },
+            choice(s(R.string.wiz_bt_all_btn), on && btScope == BtMode.ALL_AUDIO, on) { btScope = BtMode.ALL_AUDIO; render() },
             choice(s(R.string.bt_earphone), on && btScope == BtMode.EARPHONE_ONLY, on) { btScope = BtMode.EARPHONE_ONLY; render() },
         )
         nav(bt == NO || (bt == YES && btScope != UNSET)) { go(after(P_BT)) }
@@ -403,8 +399,7 @@ class WizardActivity : Activity() {
         list.addView(check(s(R.string.allow_events), { evt }, { evt = it }))
         // apps: not a per-profile setting
         list.addView(Ui.text(this, s(R.string.wiz_row_apps_only), 15f, bold = true).apply { setPadding(0, dp(GAP_DP), 0, 0) })
-        list.addView(small(s(R.string.wiz_apps_only_note)).apply { gravity = Gravity.START })
-        list.addView(Ui.button(this, s(R.string.apps_open_btn)) { Ui.openPrioritySettings(this) }, Ui.lp().apply { topMargin = dp(GAP_DP) })
+        list.addView(Ui.button(this, s(R.string.wiz_apps_open)) { Ui.openPrioritySettings(this) }, Ui.lp().apply { topMargin = dp(GAP_DP) })
         body.addView(list, Ui.lp().apply { topMargin = dp(GAP_DP) })
         val foot = small(s(R.string.wiz_list_foot)).apply { textSize = 11f; setTextColor(getColor(R.color.accent)) }
         nav(true, between = foot) { go(after(P_LIST)) }

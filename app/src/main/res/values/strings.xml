@@ -92,12 +92,19 @@
     <string name="perm_notif_hint">Needed for the “on” notification with its Release button.</string>
     <string name="perm_bt">Bluetooth (nearby devices)</string>
     <string name="perm_bt_hint">Needed to detect headsets and to tell earphones from car kits.</string>
-    <string name="perm_alarm">Exact alarm (auto release)</string>
-    <string name="perm_alarm_hint">Without it the auto release can be a few minutes late.</string>
+    <string name="perm_alarm">Exact alarm (auto start, release, timers)</string>
+    <string name="perm_alarm_hint">Without it, auto start, auto release and timers can be a few minutes late.</string>
+    <string name="exact_warn_msg">The setting Allow alarms and reminders is off. Auto start, auto release and timers can be a few minutes late.</string>
+    <string name="exact_warn_continue">Continue anyway</string>
+    <string name="exact_warn_open">Open settings</string>
+    <string name="exact_warn_dont">(Do not ask again)</string>
+    <string name="info_desc">Info</string>
+    <string name="help_title">Help</string>
+    <string name="help_toggle">Toggle (1x1): on / off of one profile. With several profiles, each tap goes to the next one and the last tap turns it off.</string>
+    <string name="help_switch">Switch: a row of buttons, wrapping into rows when the widget is made larger. All except the one in use are greyed out.</string>
 
     <string name="profiles_title">Profiles</string>
     <string name="profiles_hint">A profile = one combination of Ringer mode and DND. Each can be a widget button.</string>
-    <string name="widget_howto">Long-press the home screen, then Widgets, then CorrectMode.\n- Toggle (1x1): on/off of one profile. With several profiles, each tap goes to the next one and the last tap turns it off.\n- Switch: a row of buttons, wrapping into rows when the widget is made larger. All except the one in use are greyed out.</string>
     <string name="widget_toggle_title">CorrectMode toggle</string>
     <string name="widget_switch_title">CorrectMode switch</string>
     <string name="widget_toggle_desc">One profile: tap to turn it on or off.</string>
@@ -210,9 +217,9 @@
     <string name="val_on">sounds</string>
     <string name="val_vib">vibrate only</string>
     <string name="val_none">silent</string>
-    <string name="val_bt">sounds only with earphones</string>
+    <string name="val_bt">sounds only with Bluetooth connected</string>
     <string name="matrix_title">[What makes a sound with the current settings]</string>
-    <string name="legend">Upper row: 📞calls 💬messages 📣notification sounds 🎵music/video ⏰alarm 🔧touch sounds\nLower row: ✅sounds 📳vibrate only ✖silent 🎧only with earphones</string>
+    <string name="legend">"📞calls  💬messages  📣notification sounds  🎵music/video  ⏰alarm  🔧touch sounds\n✅sounds  📳vibrate only  ✖silent  🎧only with Bluetooth connected"</string>
     <string name="opt_tap_vibe">Vibrate briefly when switched from a widget (on = once, off = twice). Works only while Alarm vibration is on in the phone settings.</string>
     <string name="sched_title">Timer (turn on by itself)</string>
     <string name="sched_enable">Turn on automatically at a set time</string>
@@ -256,7 +263,6 @@
     <string name="diag_perf_edit">Last time to open the editor (rough): %1$d ms</string>
     <string name="diag_perf_check">Last main screen, state check: %1$d ms</string>
     <string name="diag_perf_list">Last main screen, building the list: %1$d ms</string>
-    <string name="wiz_skip">Skip and set it up myself</string>
     <string name="wiz_back">Back</string>
     <string name="wiz_next">Next</string>
     <string name="wiz_name_default">New profile</string>
@@ -356,10 +362,11 @@
     <string name="wiz_q_vib">Do you want vibration for calls and notifications?</string>
     <string name="wiz_q_bt">While a Bluetooth audio device is in use, listen on that device?</string>
     <string name="wiz_q_bt_which">Which devices?</string>
+    <string name="wiz_bt_all_btn">All\nBluetooth\naudio devices</string>
     <string name="wiz_q_allow">When you want quiet, which sounds may be heard?</string>
     <string name="wiz_calls">Calls (ring, vibrate)</string>
-    <string name="wiz_row_apps_only">Only certain apps</string>
-    <string name="wiz_apps_only_note">Opens the phone settings. The choice is shared by all profiles.</string>
+    <string name="wiz_row_apps_only">Allow only certain apps\n(shared by all profiles)</string>
+    <string name="wiz_apps_open">Open DND (mode) phone settings</string>
     <string name="wiz_muted_ask">Calls and messages cannot be chosen because neither ring nor vibration is wanted. Change the answer about vibration?</string>
     <string name="wiz_muted_change">Change</string>
     <string name="wiz_exists">A profile with the same settings exists, so it is not created.</string>
@@ -404,9 +411,9 @@
     <string name="wiz_restore_no">No\nrelease both</string>
     <string name="wiz_restore_yes_short">Yes, restore</string>
     <string name="wiz_restore_no_short">No, release both</string>
-    <string name="wiz_q_vol">When the profile is turned off, what about the volumes?</string>
+    <string name="wiz_q_vol">When the profile is turned off,\nwhat about the volumes?</string>
     <string name="wiz_vol_keep">Leave them\n(default)</string>
-    <string name="wiz_vol_back">Back to the volumes before turning on</string>
+    <string name="wiz_vol_back">Back to the volumes\nbefore turning on</string>
     <string name="wiz_vol_pick">Choose the volumes to set</string>
     <string name="wiz_profiles">Profiles</string>
     <string name="wiz_pick_hint">Tap to select / long press to rename</string>

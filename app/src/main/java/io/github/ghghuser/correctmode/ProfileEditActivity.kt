@@ -772,6 +772,10 @@ class ProfileEditActivity : Activity(), BackGuard {
     }
 
     private fun save() {
+        if (p.schedOn) Ui.warnExactAlarm(this, { doSave() }, {}) else doSave() // a timer needs the exact alarm permission
+    }
+
+    private fun doSave() {
         if (p.name.isBlank()) p.name = s(R.string.new_profile)
         val st = Store.state(this)
         val before = Store.profile(this, p.id) // what is really applied on the phone if it is on now
