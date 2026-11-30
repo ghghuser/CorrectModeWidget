@@ -87,5 +87,6 @@ object TimeChooser {
             .setView(android.widget.ScrollView(a).apply { addView(box) })
             .setOnCancelListener { onCancel() }
             .show()
+        Ui.fitDialogWidth(a, dialog)
     }
 }
