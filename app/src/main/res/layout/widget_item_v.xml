@@ -35,7 +35,7 @@
             android:textAlignment="center"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:text="🤫"
+            android:text="⚙"
             android:textColor="@color/widget_fg_default" />
 
         <ImageView

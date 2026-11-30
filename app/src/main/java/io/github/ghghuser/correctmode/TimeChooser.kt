@@ -77,13 +77,13 @@ object TimeChooser {
     ) {
         val box = Ui.vbox(a).apply { setPadding(a.dp(16), a.dp(8), a.dp(16), 0) }
         var dialog: AlertDialog? = null
-        if (subtitle != null) box.addView(Ui.text(a, subtitle, 13f, secondary = true).apply { setPadding(0, 0, 0, a.dp(4)) })
+        if (subtitle != null) box.addView(Ui.text(a, subtitle, 15f, secondary = true).apply { setPadding(0, 0, 0, a.dp(4)) })
         rows(a, box, k, current, withAsk, { dialog?.dismiss(); onCancel() }, { dialog?.dismiss(); show(a, title, k, current, withAsk, footer, onCancel, subtitle, onPick) }) { code ->
             dialog?.dismiss(); onPick(code)
         }
         footer?.invoke(box)
         dialog = AlertDialog.Builder(a, R.style.AppDialogCompact)
-            .setTitle(title)
+            .setCustomTitle(Ui.centeredTitle(a, title))
             .setView(android.widget.ScrollView(a).apply { addView(box) })
             .setOnCancelListener { onCancel() }
             .show()
