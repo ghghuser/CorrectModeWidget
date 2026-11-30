@@ -105,6 +105,9 @@
 
 - 2026-11-30 追記(R12): 説明文はⓘ(`Ui.infoButton`)に格納(プロファイル見出し横・タブ横)。ウィジェットの使い方は設定の「ヘルプ」。診断は既定で非表示(設定の「このアプリの用語」見出しを長押しで切替)。正確なアラーム未許可で自動解除/予約オン/タイマーを使うと警告(`Ui.warnExactAlarm`、「(今後、尋ねない)」あり)。追加の選択肢は「新規作成」「診断風に作成」
 
+- 2026-12-01 追記(R13): ポップアップの見出しは中央寄せ(`Ui.centeredTitle`)。警告(`Ui.warnExactAlarm`)は本文+ボタン2つ+右寄せの「今後、尋ねない」。設定に「バージョン情報」カード(常時表示)。ウィジェットの未設定表示は⚙(初期レイアウトも)
+- 再送された同じ依頼でも、PROGRESS・git log・PR一覧を見て続きから進める(2026-12-01 に R13 の依頼が再送されたが、枝 r13-fixes は未着手だったため続行)
+
 ## 13. 環境メモ(作業のつまずき対策)
 - リポジトリがセッションに無いとき: `mcp__claude-code-remote__add_repo`(access=push)→ `git clone --depth 1 https://github.com/ghghuser/correctmodewidget /home/claude/correctmodewidget`(タイムアウトは長めに)→ `register_repo_root`。最初は `gh` の認証が無効なことがある(add_repo 後に `gh api` が使える)
 - 浅いclone では `git show <sha>` の差分が「全ファイル追加」に見える。`git apply -R` で逆適用しない(Store.kt が丸ごと消えかけた)。手で戻す
