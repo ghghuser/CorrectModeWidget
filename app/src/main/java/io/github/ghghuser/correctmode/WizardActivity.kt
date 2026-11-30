@@ -572,8 +572,8 @@ class WizardActivity : Activity() {
     private fun emojiTail(p: Profile): String {
         val sb = StringBuilder()
         if (p.dnd == Dnd.PRIORITY) {
-            if (p.calls > 0) sb.append("📞")
-            if (p.messages > 0) sb.append("💬")
+            if (p.calls > 0) sb.append("📞").append(Describe.sendersBadge(p.calls))
+            if (p.messages > 0) sb.append("💬").append(Describe.sendersBadge(p.messages))
             if (p.media) sb.append("🎵")
             if (p.alarms) sb.append("⏰")
             if (p.system) sb.append("🔧")
@@ -602,8 +602,12 @@ class WizardActivity : Activity() {
         made.forEachIndexed { i, m ->
             val isNew = m in fresh
             val selected = isNew && i in picked
-            m.p.iconKey = if (m.patIdx >= 0) Patterns.LIST[m.patIdx].icon else "bell_off"
-            val base = if (m.patIdx >= 0) s(Patterns.NAMES[m.patIdx]) else s(R.string.wiz_name_default)
+            // only alarms (and media) get through: the "alarms only" name and icon instead of "ring + notification filter + alarm"
+            val p0 = m.p
+            val alarmsOnly = p0.dnd == Dnd.PRIORITY && p0.calls == 0 && p0.messages == 0 && p0.alarms && !p0.system && !p0.reminders && !p0.events && !p0.mediaOnBt
+            val shown = if (alarmsOnly) Patterns.ALARMS_ONLY else m.patIdx
+            m.p.iconKey = if (shown >= 0) Patterns.LIST[shown].icon else "bell_off"
+            val base = if (shown >= 0) s(Patterns.NAMES[shown]) else s(R.string.wiz_name_default)
             val tail = emojiTail(m.p)
             var name = customNames[i] ?: (if (tail.isEmpty()) base else "$base $tail")
             if (isNew && customNames[i] == null) { // a different profile with the same name: number it
