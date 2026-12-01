@@ -48,11 +48,10 @@ object TimeChooser {
         for (m in extra + hist) {
             box.addView(Ui.button(a, mark(m, label(a, k, m))) { Store.addRecent(a, key, m); onPick(m) }.apply {
                 if (m in hist) setOnLongClickListener {
-                    AlertDialog.Builder(a)
+                    Ui.showCompact(a, AlertDialog.Builder(a)
                         .setMessage(Loc.str(a, R.string.recent_delete_confirm, label(a, k, m)))
                         .setPositiveButton(android.R.string.ok) { _, _ -> Store.removeRecent(a, key, m); onRefresh() }
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show()
+                        .setNegativeButton(android.R.string.cancel, null))
                     true
                 }
             })
