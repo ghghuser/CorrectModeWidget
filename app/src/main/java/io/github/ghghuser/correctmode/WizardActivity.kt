@@ -178,11 +178,11 @@ class WizardActivity : Activity() {
     private fun addRow(vararg v: View) { body.addView(rowOf(*v), Ui.lp().apply { topMargin = dp(GAP_DP) }) }
 
     /** An answer button: outlined, the chosen one is filled. Not a Button, so every answer looks the same. */
-    private fun choice(text: String, selected: Boolean, enabled: Boolean = true, onClick: () -> Unit): TextView =
+    private fun choice(text: String, selected: Boolean, enabled: Boolean = true, hPadDp: Int = 16, onClick: () -> Unit): TextView =
         Ui.text(this, text, 15f, bold = selected).apply {
             gravity = Gravity.CENTER
             minHeight = dp(56)
-            setPadding(dp(16), dp(14), dp(16), dp(14))
+            setPadding(dp(hPadDp), dp(14), dp(hPadDp), dp(14))
             background = GradientDrawable().apply {
                 cornerRadius = dp(32).toFloat() // larger than half the height: a pill, also when the label takes two lines
                 if (selected) { setColor(0x331F6FEB); setStroke(dp(2), 0xFF1F6FEB.toInt()) } else setStroke(dp(1), 0x55808080)
@@ -451,8 +451,9 @@ class WizardActivity : Activity() {
     private fun renderVol() {
         title(s(R.string.wiz_q_vol))
         addRow(
-            choice(s(R.string.wiz_vol_keep), volMode == VolMode.OFF) { volMode = VolMode.OFF; render() },
-            choice(s(R.string.wiz_vol_back), volMode == VolMode.RESTORE_SAVED) { volMode = VolMode.RESTORE_SAVED; render() },
+            choice(s(R.string.wiz_vol_keep), volMode == VolMode.OFF, hPadDp = 6) { volMode = VolMode.OFF; render() },
+            choice(s(R.string.wiz_vol_back), volMode == VolMode.RESTORE_SAVED, hPadDp = 6) { // narrow padding: the first line must not wrap
+                volMode = VolMode.RESTORE_SAVED; render() },
         )
         addRow(choice(s(R.string.wiz_vol_pick), volMode == VolMode.FIXED) { pickVolumes() })
         if (volMode == VolMode.FIXED) {
