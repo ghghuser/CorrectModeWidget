@@ -492,7 +492,7 @@ object Flow {
                 }
                 .setNegativeButton(android.R.string.cancel) { _, _ -> ask(a, p, onDone) } // back to the question
                 .setOnCancelListener { ask(a, p, onDone) }
-                .let { showCompact(a, it) }
+                .let { Ui.showCompact(a, it) }
         }
 
         TimeChooser.show(a, p.titlePrefix() + p.name, TimeChooser.Kind.RELEASE, null, false,
