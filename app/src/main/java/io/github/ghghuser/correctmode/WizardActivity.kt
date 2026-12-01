@@ -249,7 +249,7 @@ class WizardActivity : Activity() {
         P_AUTO -> s(R.string.wiz_auto_on) + ": " + s(if (autoOn) R.string.wiz_do else R.string.wiz_dont) + " / " +
             s(R.string.wiz_auto_off) + ": " + s(if (autoOff) R.string.wiz_do else R.string.wiz_dont)
         P_RESTORE -> s(if (restore) R.string.wiz_restore_yes_short else R.string.wiz_restore_no_short)
-        else -> s(when (volMode) { VolMode.RESTORE_SAVED -> R.string.wiz_vol_back; VolMode.FIXED -> R.string.wiz_vol_pick; else -> R.string.vol_off })
+        else -> s(when (volMode) { VolMode.RESTORE_SAVED -> R.string.vol_saved; VolMode.FIXED -> R.string.wiz_vol_pick; else -> R.string.vol_off })
     }
 
     /** Small and faint, centred under the buttons: the oldest question at the bottom, an arrow up between two of them. */

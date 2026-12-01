@@ -318,11 +318,14 @@ object Ui {
         fitDialogWidth(a, dialog)
     }
 
-    /** Width of a pop-up with a column of buttons: up to [maxDp], never wider than 90 percent of the screen. Height follows the content. */
-    fun fitDialogWidth(a: Activity, d: android.app.Dialog, maxDp: Int = 320) {
-        val w = minOf(a.dp(maxDp), (a.resources.displayMetrics.widthPixels * 0.9f).toInt())
+    /** Width of every pop-up made by the app: up to [maxDp] (tune it here), never wider than 85 percent of the screen. Height follows the content. */
+    fun fitDialogWidth(a: Activity, d: android.app.Dialog, maxDp: Int = 280) {
+        val w = minOf(a.dp(maxDp), (a.resources.displayMetrics.widthPixels * 0.85f).toInt())
         d.window?.setLayout(w, android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
     }
+
+    /** show() for a message pop-up (confirmations): the same width as the other pop-ups instead of the system width. */
+    fun showCompact(a: Activity, b: AlertDialog.Builder): AlertDialog = b.show().also { fitDialogWidth(a, it) }
 
     /** A pop-up with one button per entry (what setItems showed). Plain buttons in a column, not a ListView, so they look like the other pop-ups. */
     fun pickList(a: Activity, title: String, labels: List<String>, withCancel: Boolean = false, onPick: (Int) -> Unit) {
@@ -489,7 +492,7 @@ object Flow {
                 }
                 .setNegativeButton(android.R.string.cancel) { _, _ -> ask(a, p, onDone) } // back to the question
                 .setOnCancelListener { ask(a, p, onDone) }
-                .show()
+                .let { showCompact(a, it) }
         }
 
         TimeChooser.show(a, p.titlePrefix() + p.name, TimeChooser.Kind.RELEASE, null, false,

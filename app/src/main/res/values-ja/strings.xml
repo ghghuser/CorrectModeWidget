@@ -281,7 +281,7 @@
     <string name="reset_confirm">「%1$s」を最初の状態に戻す。編集内容は消える。続ける?</string>
     <string name="add_pattern">テンプレートから選ぶ</string>
     <string name="add_pattern_title">テンプレート</string>
-    <string name="tab_hint_presets">ひな形。自由に編集でき、編集画面の「初期化」で元に戻せる</string>
+    <string name="tab_hint_presets">ひな形。自由に編集でき、編集画面の「初期化」で元に戻せる。</string>
     <string name="wl_title">ウィジェット全体の背景(切り替えウィジェット)</string>
     <string name="wl_color">背景の色と不透明度を選ぶ</string>
     <string name="wl_alpha">不透明度 %1$d%%</string>
