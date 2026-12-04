@@ -92,9 +92,9 @@
     <string name="perm_notif_hint">「オン中」の通知と解除ボタンの表示に必要</string>
     <string name="perm_bt">Bluetooth(付近のデバイス)</string>
     <string name="perm_bt_hint">イヤホンの検出と、車載機器との区別に必要</string>
-    <string name="perm_alarm">正確なアラーム(自動起動・解除・タイマー)</string>
-    <string name="perm_alarm_hint">許可がないと、自動起動・自動解除・タイマーが数分遅れることがある</string>
-    <string name="exact_warn_msg">「アラームとリマインダーの設定」が許可されていません。\n自動起動・自動解除・タイマーが遅れることがあります。</string>
+    <string name="perm_alarm">正確なアラーム(タイマー・スケジュール)</string>
+    <string name="perm_alarm_hint">許可がないと、タイマー・スケジュールが遅れたり、着信音の切替に失敗する可能性</string>
+    <string name="exact_warn_msg">「アラームとリマインダーの設定」が許可されていません。\nタイマー・スケジュールが遅れたり、着信音の切替に失敗する可能性があります。</string>
     <string name="exact_warn_continue">このまま続ける</string>
     <string name="exact_warn_open">設定を開く</string>
     <string name="exact_warn_dont">今後、尋ねない</string>
@@ -222,7 +222,7 @@
     <string name="matrix_title">[現在の設定で音が鳴るもの]</string>
     <string name="legend">"📞通話  💬メッセージ  📣通知音  🎵音楽・動画  ⏰アラーム  🔧操作音\n✅鳴る  📳振動のみ  ✖鳴らない  🎧BT接続中だけ"</string>
     <string name="opt_tap_vibe">ウィジェットで切り替えたとき短く振動(オン=1回、オフ=2回)。端末の「アラームのバイブレーション」がオンのときだけ振動</string>
-    <string name="sched_title">タイマー(自動でオンにする)</string>
+    <string name="sched_title">スケジュール(自動でオン)</string>
     <string name="sched_enable">決めた時刻に自動でオンにする</string>
     <string name="sched_start">開始時刻: %1$s</string>
     <string name="sched_end_check">終了時刻も決める</string>
@@ -230,7 +230,7 @@
     <string name="sched_days">曜日</string>
     <string name="sched_day_names">月,火,水,木,金,土,日</string>
     <string name="sched_hint">終了時刻を決めない場合は、上の「自動でオフ」に従う(「毎回選ぶ」のときは期限なし)。時刻に電源が切れていた場合は、開始から10分以内(終了時刻がある場合は終了まで)なら、起動後に開始</string>
-    <string name="err_timer">タイマーでの自動オンに問題発生(%1$s)</string>
+    <string name="err_timer">スケジュール・タイマーでの自動オンに問題発生(%1$s)</string>
     <string name="duration_free">自由に入力…</string>
     <string name="duration_free_title">自動解除までの時間</string>
     <string name="duration_menu_hint">自動解除までの時間を選択</string>
@@ -301,12 +301,12 @@
     <string name="margin_bottom">下 %1$d dp</string>
     <string name="margin_left">左 %1$d dp</string>
     <string name="margin_right">右 %1$d dp</string>
-    <string name="time_dialog_title">時間の変更</string>
-    <string name="time_action">時間</string>
-    <string name="time_sched_off">自動起動はオフ</string>
-    <string name="time_set_start">時刻を指定して自動起動をオン</string>
-    <string name="time_saved">自動起動の時刻を保存</string>
-    <string name="time_sched_stop">自動起動をオフにする</string>
+    <string name="time_dialog_title">タイマー</string>
+    <string name="time_action">タイマー</string>
+    <string name="time_sched_off">スケジュールはオフ</string>
+    <string name="time_set_start">時刻を指定してスケジュールをオン</string>
+    <string name="time_saved">スケジュールの時刻を保存</string>
+    <string name="time_sched_stop">スケジュールをオフ</string>
     <string name="lic_title">ライセンス</string>
     <string name="lic_text">商用利用禁止・再配布禁止。個人の非商用利用のみ可。詳細はリポジトリのLICENSEを参照</string>
     <string name="time_changed">別のプロファイルに切り替わったため、変更なし</string>
@@ -403,7 +403,7 @@
     <string name="wiz_q_list">鳴ってもいい音は?</string>
     <string name="wiz_multi">(複数選択可)</string>
     <string name="wiz_list_foot">※Q3で「はい」なら、Bluetooth接続時は接続先で鳴る</string>
-    <string name="wiz_q_auto">時間指定で自動オン/オフする?</string>
+    <string name="wiz_q_auto">スケジュールで自動オン/オフする?</string>
     <string name="wiz_auto_on">自動でオン</string>
     <string name="wiz_auto_off">自動でオフ</string>
     <string name="wiz_do">する</string>
@@ -425,9 +425,11 @@
     <string name="wiz_history">これまでのQ&amp;A</string>
     <string name="wiz_h_restore">オフ時の状態</string>
     <string name="wiz_h_vol">オフ時の音量</string>
-    <string name="wiz_note_timer">プロファイルが複数のため、自動オンは未設定。作成後、各編集画面で設定</string>
+    <string name="wiz_note_timer">プロファイルが複数のため、スケジュールは未設定。作成後、各編集画面で設定</string>
     <string name="wiz_note_sched">自動オンは毎日 %1$s、自動オフは %2$s に仮設定。作成後、編集画面で変更可</string>
     <string name="wiz_note_sched_on">自動オンは毎日 %1$s に仮設定。作成後、編集画面で変更可</string>
     <string name="bg_working">切り替え中</string>
     <string name="edit_not_saved">変更は未保存。</string>
+    <string name="dnd_by_mute">連動オン(ミュート)</string>
+    <string name="dnd_mute_note">アプリからミュートにすると、DNDも自動でオン(Androidの仕様)</string>
 </resources>

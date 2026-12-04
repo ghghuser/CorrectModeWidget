@@ -683,6 +683,11 @@ class WizardActivity : Activity() {
     }
 
     private fun create(list: List<Profile>) {
+        // a schedule needs the exact alarm permission (cancel = nothing is created, the answers stay)
+        if (list.any { it.schedOn }) Ui.warnExactAlarm(this, { store(list) }, {}) else store(list)
+    }
+
+    private fun store(list: List<Profile>) {
         for (p in list) Store.upsert(this, p)
         Widgets.updateAll(this)
         Schedules.reschedule(this)

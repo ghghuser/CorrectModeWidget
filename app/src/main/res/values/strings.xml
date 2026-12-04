@@ -92,9 +92,9 @@
     <string name="perm_notif_hint">Needed for the “on” notification with its Release button.</string>
     <string name="perm_bt">Bluetooth (nearby devices)</string>
     <string name="perm_bt_hint">Needed to detect headsets and to tell earphones from car kits.</string>
-    <string name="perm_alarm">Exact alarm (auto start, release, timers)</string>
-    <string name="perm_alarm_hint">Without it, auto start, auto release and timers can be a few minutes late.</string>
-    <string name="exact_warn_msg">The Alarms and reminders setting is not allowed.\nAuto start, auto release and timers can be late.</string>
+    <string name="perm_alarm">Exact alarm (timers, schedules)</string>
+    <string name="perm_alarm_hint">Without it, timers and schedules can be late, or fail to change the ringer.</string>
+    <string name="exact_warn_msg">The Alarms and reminders setting is not allowed.\nTimers and schedules can be late, or fail to change the ringer.</string>
     <string name="exact_warn_continue">Continue anyway</string>
     <string name="exact_warn_open">Open settings</string>
     <string name="exact_warn_dont">Do not ask again</string>
@@ -222,7 +222,7 @@
     <string name="matrix_title">[What makes a sound with the current settings]</string>
     <string name="legend">"📞calls  💬messages  📣notification sounds  🎵music/video  ⏰alarm  🔧touch sounds\n✅sounds  📳vibrate only  ✖silent  🎧only with Bluetooth connected"</string>
     <string name="opt_tap_vibe">Vibrate briefly when switched from a widget (on = once, off = twice). Works only while Alarm vibration is on in the phone settings.</string>
-    <string name="sched_title">Timer (turn on by itself)</string>
+    <string name="sched_title">Schedule (turn on by itself)</string>
     <string name="sched_enable">Turn on automatically at a set time</string>
     <string name="sched_start">Start: %1$s</string>
     <string name="sched_end_check">Also set an end time</string>
@@ -230,7 +230,7 @@
     <string name="sched_days">Days</string>
     <string name="sched_day_names">Mon,Tue,Wed,Thu,Fri,Sat,Sun</string>
     <string name="sched_hint">Without an end time, the Auto off setting of the profile applies (no limit if it is ask every time). If the phone was off at the start time, it still starts after boot within 10 minutes of the start (or until the end time, if there is one).</string>
-    <string name="err_timer">The timer could not turn a profile on (%1$s).</string>
+    <string name="err_timer">A schedule or timer could not turn a profile on (%1$s).</string>
     <string name="duration_free">Enter freely…</string>
     <string name="duration_free_title">Time until auto release</string>
     <string name="duration_menu_hint">Choose when to release automatically</string>
@@ -301,12 +301,12 @@
     <string name="margin_bottom">Bottom %1$d dp</string>
     <string name="margin_left">Left %1$d dp</string>
     <string name="margin_right">Right %1$d dp</string>
-    <string name="time_dialog_title">Change times</string>
-    <string name="time_action">Time</string>
-    <string name="time_sched_off">Automatic start is off</string>
-    <string name="time_set_start">Set start time and turn auto start on</string>
-    <string name="time_saved">Start time saved</string>
-    <string name="time_sched_stop">Turn auto start off</string>
+    <string name="time_dialog_title">Timer</string>
+    <string name="time_action">Timer</string>
+    <string name="time_sched_off">Schedule is off</string>
+    <string name="time_set_start">Set a time and turn the schedule on</string>
+    <string name="time_saved">Schedule time saved</string>
+    <string name="time_sched_stop">Turn the schedule off</string>
     <string name="lic_title">License</string>
     <string name="lic_text">No commercial use and no redistribution. Personal non-commercial use only. See LICENSE in the repository.</string>
     <string name="time_changed">Another profile is on now, nothing was changed</string>
@@ -430,4 +430,6 @@
     <string name="wiz_note_sched_on">Turn-on every day at %1$s is a placeholder. Change it in the editor after creating.</string>
     <string name="bg_working">Switching</string>
     <string name="edit_not_saved">Changes not saved.</string>
+    <string name="dnd_by_mute">On with Mute</string>
+    <string name="dnd_mute_note">Muting from an app also turns DND on (Android behaviour).</string>
 </resources>

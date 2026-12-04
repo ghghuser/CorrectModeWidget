@@ -387,7 +387,10 @@ class ProfileEditActivity : Activity(), BackGuard {
         val pri = p.dnd == Dnd.PRIORITY
         setEnabledDeep(detailBox, pri)
         detailBox.alpha = if (pri) 1f else 0.4f
-        forcedNote.visibility = if (p.dnd == Dnd.NONE) View.VISIBLE else View.GONE
+        // under the DND choices: what Android does by itself with this combination
+        val byMute = p.dnd == Dnd.OFF && p.ringer == Ringer.MUTE
+        forcedNote.text = s(if (byMute) R.string.dnd_mute_note else R.string.dnd_forced_note)
+        forcedNote.visibility = if (byMute || p.dnd == Dnd.NONE) View.VISIBLE else View.GONE
         callsBtn.text = "📞 " + s(R.string.allow_calls) + ": " + Describe.senders(this, p.calls)
         msgBtn.text = "💬 " + s(R.string.allow_messages) + ": " + Describe.senders(this, p.messages)
         btCheck.visibility = if (p.media) View.GONE else View.VISIBLE

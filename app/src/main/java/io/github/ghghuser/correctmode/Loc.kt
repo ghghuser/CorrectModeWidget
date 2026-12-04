@@ -35,7 +35,9 @@ object Describe {
     fun summary(ctx: Context, p: Profile): String {
         val sb = StringBuilder()
         sb.append(Loc.str(ctx, R.string.ringer_label)).append(": ").append(ringer(ctx, p.ringer))
-        sb.append(" / ").append(Loc.str(ctx, R.string.dnd_label)).append(": ").append(dnd(ctx, p.dnd))
+        sb.append(" / ").append(Loc.str(ctx, R.string.dnd_label)).append(": ")
+        // seen on the device: muting from an app switches a DND on by itself, so "off" would not be true
+        sb.append(if (p.dnd == Dnd.OFF && p.ringer == Ringer.MUTE) Loc.str(ctx, R.string.dnd_by_mute) else dnd(ctx, p.dnd))
         return sb.toString()
     }
 
