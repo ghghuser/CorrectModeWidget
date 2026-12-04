@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  UI の大きさ・文字・余白の調整はこのファイル1つ。
+  dp = 大きさ・余白 / sp = 文字(端末の文字サイズ設定に連動) / integer = 割合(%)
+  値を変えて main へ反映するとビルドされる。
+-->
+<resources>
+    <!-- ボタン(全画面共通) -->
+    <dimen name="ui_button_gap">3dp</dimen>          <!-- ボタン同士の上下の隙間 -->
+    <dimen name="ui_button_radius">12dp</dimen>      <!-- 角の丸み -->
+    <dimen name="ui_button_min_height">44dp</dimen>  <!-- 最小の高さ -->
+
+    <!-- ポップアップ -->
+    <dimen name="ui_dialog_max_width">280dp</dimen>      <!-- 幅の上限 -->
+    <integer name="ui_dialog_screen_percent">85</integer> <!-- 画面幅に対する上限(%)。上と小さい方 -->
+    <dimen name="ui_dialog_radius">20dp</dimen>          <!-- 角の丸み -->
+    <dimen name="ui_dialog_inset">4dp</dimen>            <!-- 背景の外側の余白 -->
+    <dimen name="ui_dialog_title_text">20sp</dimen>
+    <dimen name="ui_dialog_title_pad_side">24dp</dimen>
+    <dimen name="ui_dialog_title_pad_top">20dp</dimen>
+    <dimen name="ui_dialog_title_pad_bottom">8dp</dimen>
+    <dimen name="ui_dialog_list_pad_side">16dp</dimen>   <!-- ボタンが縦に並ぶ内容の左右 -->
+    <dimen name="ui_dialog_list_pad_vert">8dp</dimen>    <!-- 同じく上下 -->
+
+    <!-- 時間ポップアップ -->
+    <dimen name="ui_time_subtitle_text">15sp</dimen>     <!-- 説明文 -->
+    <dimen name="ui_time_hint_text">11sp</dimen>         <!-- 注記 -->
+
+    <!-- 「正確なアラーム」の警告 -->
+    <dimen name="ui_warn_text">15sp</dimen>
+    <dimen name="ui_warn_pad">20dp</dimen>
+
+    <!-- メイン画面など: カード -->
+    <dimen name="ui_card_pad">12dp</dimen>       <!-- 内側の余白 -->
+    <dimen name="ui_card_radius">14dp</dimen>
+    <dimen name="ui_card_gap">6dp</dimen>        <!-- カードの上下の外側 -->
+
+    <!-- タブ(自分用 / テンプレート など) -->
+    <dimen name="ui_tab_text">15sp</dimen>
+    <dimen name="ui_tab_min_height">44dp</dimen>
+    <dimen name="ui_tab_pad_side">8dp</dimen>
+    <dimen name="ui_tab_pad_vert">10dp</dimen>
+    <dimen name="ui_tab_radius">12dp</dimen>
+    <dimen name="ui_tab_outer_side">3dp</dimen>
+    <dimen name="ui_tab_outer_vert">6dp</dimen>
+
+    <!-- 一覧の絵文字の行と ⓘ -->
+    <dimen name="ui_chip_text">15sp</dimen>
+    <dimen name="ui_chip_gap">8dp</dimen>
+    <dimen name="ui_info_text">20sp</dimen>
+
+    <!-- ウィザード -->
+    <dimen name="ui_wiz_gap">12dp</dimen>            <!-- 要素間の隙間(まずここ) -->
+    <dimen name="ui_wiz_side">18dp</dimen>           <!-- 左右の余白 -->
+    <dimen name="ui_wiz_top">24dp</dimen>
+    <dimen name="ui_wiz_bottom">20dp</dimen>
+    <dimen name="ui_wiz_step_text">17sp</dimen>      <!-- 「Q n / m」 -->
+    <dimen name="ui_wiz_title_text">20sp</dimen>     <!-- 設問 -->
+    <dimen name="ui_wiz_label_text">15sp</dimen>
+    <dimen name="ui_wiz_small_text">12sp</dimen>
+    <dimen name="ui_wiz_history_text">11sp</dimen>
+    <dimen name="ui_wiz_choice_text">15sp</dimen>    <!-- 選択肢ボタン -->
+    <dimen name="ui_wiz_choice_min_height">56dp</dimen>
+    <dimen name="ui_wiz_choice_pad_side">16dp</dimen>
+    <dimen name="ui_wiz_choice_pad_vert">14dp</dimen>
+    <dimen name="ui_wiz_choice_radius">32dp</dimen>
+    <dimen name="ui_wiz_volume_pad_side">6dp</dimen> <!-- Q8 の2ボタンの左右(広げると改行が増える) -->
+    <integer name="ui_wiz_single_percent">70</integer> <!-- 1個だけのボタンの幅(%) -->
+
+    <!-- ウィジェット -->
+    <integer name="ui_widget_fade_percent">35</integer> <!-- 薄い表示の濃さ(%) -->
+    <integer name="ui_widget_list_margin_dp">2</integer> <!-- 切り替えウィジェットのボタンの余白(dp) -->
+</resources>

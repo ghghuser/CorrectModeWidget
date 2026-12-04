@@ -21,7 +21,7 @@
     <style name="AppButton" parent="@android:style/Widget.DeviceDefault.Button">
         <item name="android:background">@drawable/btn_bg</item>
         <item name="android:textColor">@color/btn_text</item>
-        <item name="android:minHeight">44dp</item>
+        <item name="android:minHeight">@dimen/ui_button_min_height</item>
     </style>
 
     <!-- every pop-up (choices, questions, time picker): card colours of the app instead of system black / grey -->

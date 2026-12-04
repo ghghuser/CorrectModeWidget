@@ -43,6 +43,13 @@ fun View.applySystemInsets() {
     }
 }
 
+/** A size from res/values/ui_metrics.xml in pixels. */
+fun Context.px(id: Int): Int = resources.getDimensionPixelSize(id)
+
+/** A text size from res/values/ui_metrics.xml as the sp number that Ui.text() / textSize take. */
+fun Context.sp(id: Int): Float =
+    TypedValue.deriveDimension(TypedValue.COMPLEX_UNIT_SP, resources.getDimension(id), resources.displayMetrics)
+
 object Ui {
     /**
      * A whole screen: own header (back arrow, title, action buttons on the right) above the scrolling body.
@@ -81,20 +88,20 @@ object Ui {
      * (a long press on a segment = [onLong]). Used for the tab rows (own / templates, off / on, ...).
      */
     fun tabBar(ctx: Context, names: List<String>, selected: Int, onSelect: (Int) -> Unit, onLong: ((Int) -> Unit)? = null): LinearLayout {
-        val outer = hbox(ctx).apply { setPadding(ctx.dp(3), ctx.dp(6), ctx.dp(3), ctx.dp(6)) }
+        val outer = hbox(ctx).apply { setPadding(ctx.px(R.dimen.ui_tab_outer_side), ctx.px(R.dimen.ui_tab_outer_vert), ctx.px(R.dimen.ui_tab_outer_side), ctx.px(R.dimen.ui_tab_outer_vert)) }
         val seg = hbox(ctx).apply {
-            background = GradientDrawable().apply { cornerRadius = ctx.dp(12).toFloat(); setStroke(ctx.dp(1), 0x66808080) }
+            background = GradientDrawable().apply { cornerRadius = ctx.px(R.dimen.ui_tab_radius).toFloat(); setStroke(ctx.dp(1), 0x66808080) }
             clipToOutline = true // the filled segment follows the rounded corners
         }
         names.forEachIndexed { i, n ->
             val on = i == selected
             if (i > 0) seg.addView(View(ctx).apply { setBackgroundColor(0x66808080) }, lp(ctx.dp(1), ViewGroup.LayoutParams.MATCH_PARENT))
-            seg.addView(text(ctx, n, 15f, bold = on).apply {
+            seg.addView(text(ctx, n, ctx.sp(R.dimen.ui_tab_text), bold = on).apply {
                 gravity = Gravity.CENTER
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
-                minHeight = ctx.dp(44)
-                setPadding(ctx.dp(8), ctx.dp(10), ctx.dp(8), ctx.dp(10))
+                minHeight = ctx.px(R.dimen.ui_tab_min_height)
+                setPadding(ctx.px(R.dimen.ui_tab_pad_side), ctx.px(R.dimen.ui_tab_pad_vert), ctx.px(R.dimen.ui_tab_pad_side), ctx.px(R.dimen.ui_tab_pad_vert))
                 if (on) setBackgroundColor(0x441F6FEB)
                 isSelected = on
                 setOnClickListener { onSelect(i) }
@@ -171,9 +178,9 @@ object Ui {
         }
         for (r in Describe.matrix(p)) {
             val col = vbox(ctx).apply { gravity = Gravity.CENTER_HORIZONTAL }
-            col.addView(text(ctx, r.emoji + r.badge, 15f).apply { gravity = Gravity.CENTER })
-            col.addView(text(ctx, r.cell.mark, 15f).apply { gravity = Gravity.CENTER })
-            row.addView(col, lp(ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(8) })
+            col.addView(text(ctx, r.emoji + r.badge, ctx.sp(R.dimen.ui_chip_text)).apply { gravity = Gravity.CENTER })
+            col.addView(text(ctx, r.cell.mark, ctx.sp(R.dimen.ui_chip_text)).apply { gravity = Gravity.CENTER })
+            row.addView(col, lp(ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.px(R.dimen.ui_chip_gap) })
         }
         return row
     }
@@ -248,15 +255,15 @@ object Ui {
 
     /** Light card on the blue background, with a clearly visible edge; the active profile gets a blue edge. */
     fun card(ctx: Context, active: Boolean = false): LinearLayout = vbox(ctx).apply {
-        val pad = ctx.dp(12)
+        val pad = ctx.px(R.dimen.ui_card_pad)
         setPadding(pad, pad, pad, pad)
         background = GradientDrawable().apply {
-            cornerRadius = ctx.dp(14).toFloat()
+            cornerRadius = ctx.px(R.dimen.ui_card_radius).toFloat()
             setColor(ctx.getColor(R.color.card_bg))
             if (active) setStroke(ctx.dp(2), 0xFF1F6FEB.toInt()) else setStroke((ctx.resources.displayMetrics.density * 1.5f).toInt(), ctx.getColor(R.color.card_stroke))
         }
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            .apply { setMargins(0, ctx.dp(6), 0, ctx.dp(6)) }
+            .apply { setMargins(0, ctx.px(R.dimen.ui_card_gap), 0, ctx.px(R.dimen.ui_card_gap)) }
     }
 
     fun lp(w: Int = ViewGroup.LayoutParams.MATCH_PARENT, h: Int = ViewGroup.LayoutParams.WRAP_CONTENT, weight: Float = 0f) =
@@ -275,13 +282,13 @@ object Ui {
     }
 
     /** The title of a pop-up, centred (the system title is left aligned). */
-    fun centeredTitle(a: Activity, title: String): TextView = text(a, title, 20f, bold = true).apply {
+    fun centeredTitle(a: Activity, title: String): TextView = text(a, title, a.sp(R.dimen.ui_dialog_title_text), bold = true).apply {
         gravity = Gravity.CENTER
-        setPadding(a.dp(24), a.dp(20), a.dp(24), a.dp(8))
+        setPadding(a.px(R.dimen.ui_dialog_title_pad_side), a.px(R.dimen.ui_dialog_title_pad_top), a.px(R.dimen.ui_dialog_title_pad_side), a.px(R.dimen.ui_dialog_title_pad_bottom))
     }
 
     /** A small (i) that opens [text] in a pop-up: help text kept off the screen until it is wanted. */
-    fun infoButton(a: Activity, text: String): TextView = text(a, "ⓘ", 20f, secondary = true).apply {
+    fun infoButton(a: Activity, text: String): TextView = text(a, "ⓘ", a.sp(R.dimen.ui_info_text), secondary = true).apply {
         gravity = Gravity.CENTER
         minWidth = a.dp(44); minHeight = a.dp(44)
         contentDescription = Loc.str(a, R.string.info_desc)
@@ -297,9 +304,9 @@ object Ui {
         val prefs = a.getSharedPreferences("ui", Context.MODE_PRIVATE)
         if (Scheduler.canExact(a) || prefs.getBoolean("exact_warn_off", false)) { onContinue(); return }
         val dont = android.widget.CheckBox(a).apply { text = Loc.str(a, R.string.exact_warn_dont) }
-        val box = vbox(a).apply { setPadding(a.dp(20), a.dp(20), a.dp(20), a.dp(8)) }
+        val box = vbox(a).apply { setPadding(a.px(R.dimen.ui_warn_pad), a.px(R.dimen.ui_warn_pad), a.px(R.dimen.ui_warn_pad), a.dp(8)) }
         var dialog: AlertDialog? = null
-        box.addView(text(a, Loc.str(a, R.string.exact_warn_msg), 15f).apply { gravity = Gravity.CENTER; setPadding(0, 0, 0, a.dp(8)) }, lp())
+        box.addView(text(a, Loc.str(a, R.string.exact_warn_msg), a.sp(R.dimen.ui_warn_text)).apply { gravity = Gravity.CENTER; setPadding(0, 0, 0, a.dp(8)) }, lp())
         box.addView(button(a, Loc.str(a, R.string.exact_warn_open)) {
             dialog?.dismiss()
             try { a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { toast(a, e.javaClass.simpleName, true) }
@@ -318,9 +325,10 @@ object Ui {
         fitDialogWidth(a, dialog)
     }
 
-    /** Width of every pop-up made by the app: up to [maxDp] (tune it here), never wider than 85 percent of the screen. Height follows the content. */
-    fun fitDialogWidth(a: Activity, d: android.app.Dialog, maxDp: Int = 280) {
-        val w = minOf(a.dp(maxDp), (a.resources.displayMetrics.widthPixels * 0.85f).toInt())
+    /** Width of every pop-up made by the app: up to ui_dialog_max_width and ui_dialog_screen_percent (res/values/ui_metrics.xml). Height follows the content. */
+    fun fitDialogWidth(a: Activity, d: android.app.Dialog) {
+        val percent = a.resources.getInteger(R.integer.ui_dialog_screen_percent)
+        val w = minOf(a.px(R.dimen.ui_dialog_max_width), a.resources.displayMetrics.widthPixels * percent / 100)
         d.window?.setLayout(w, android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
@@ -329,7 +337,9 @@ object Ui {
 
     /** A pop-up with one button per entry (what setItems showed). Plain buttons in a column, not a ListView, so they look like the other pop-ups. */
     fun pickList(a: Activity, title: String, labels: List<String>, withCancel: Boolean = false, onPick: (Int) -> Unit) {
-        val box = vbox(a).apply { setPadding(a.dp(16), a.dp(8), a.dp(16), a.dp(8)) }
+        val side = a.px(R.dimen.ui_dialog_list_pad_side)
+        val vert = a.px(R.dimen.ui_dialog_list_pad_vert)
+        val box = vbox(a).apply { setPadding(side, vert, side, vert) }
         var dialog: AlertDialog? = null
         labels.forEachIndexed { i, label -> box.addView(button(a, label) { dialog?.dismiss(); onPick(i) }) }
         val b = AlertDialog.Builder(a, R.style.AppDialogCompact).setCustomTitle(centeredTitle(a, title)).setView(android.widget.ScrollView(a).apply { addView(box) })
