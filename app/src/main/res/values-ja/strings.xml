@@ -428,4 +428,5 @@
     <string name="wiz_note_timer">プロファイルが複数のため、自動オンは未設定。作成後、各編集画面で設定</string>
     <string name="wiz_note_sched">自動オンは毎日 %1$s、自動オフは %2$s に仮設定。作成後、編集画面で変更可</string>
     <string name="wiz_note_sched_on">自動オンは毎日 %1$s に仮設定。作成後、編集画面で変更可</string>
+    <string name="bg_working">切り替え中</string>
 </resources>

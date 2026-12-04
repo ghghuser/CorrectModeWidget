@@ -12,6 +12,10 @@
     <!-- Re-register the auto release after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Short-lived service for switching without a screen (see BgService), and staying awake meanwhile. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Deliberately NO INTERNET permission. -->
 
     <application
@@ -105,6 +109,16 @@
         <receiver
             android:name=".ActionReceiver"
             android:exported="false" />
+
+        <!-- Runs only while a switch without a screen is in progress, then stops itself. -->
+        <service
+            android:name=".BgService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Applies the ringer mode and volumes for timers and the notification button" />
+        </service>
 
         <!-- These two must be exported: the senders are the system / the Bluetooth stack, not this app.
              All actions are protected broadcasts (apps cannot send them) and are checked again in code. -->
