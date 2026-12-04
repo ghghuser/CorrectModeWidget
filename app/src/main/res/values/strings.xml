@@ -429,4 +429,5 @@
     <string name="wiz_note_sched">Turn-on every day at %1$s and turn-off at %2$s are placeholders. Change them in the editor after creating.</string>
     <string name="wiz_note_sched_on">Turn-on every day at %1$s is a placeholder. Change it in the editor after creating.</string>
     <string name="bg_working">Switching</string>
+    <string name="edit_not_saved">Changes not saved.</string>
 </resources>

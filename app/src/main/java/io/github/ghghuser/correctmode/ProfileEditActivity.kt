@@ -780,15 +780,24 @@ class ProfileEditActivity : Activity(), BackGuard {
         val st = Store.state(this)
         val before = Store.profile(this, p.id) // what is really applied on the phone if it is on now
         Store.upsert(this, p)
+        if (st.activeId == p.id) {
+            // it is on right now: apply the edited version, keeping the same end time
+            val r = Engine.activate(this, p, st.expiresAt, previousContent = before)
+            if (!r.ok && before != null) {
+                // The phone is back on the old content, so the stored profile must be the old one too: otherwise the next
+                // check compares with a version that was never applied and can end the session (louder). The screen stays
+                // open with the edits, and no picture is deleted yet.
+                Store.upsert(this, before)
+                Widgets.updateAll(this)
+                Ui.toast(this, (r.message?.let { it + "\n" } ?: "") + s(R.string.edit_not_saved), true)
+                return
+            }
+            if (r.message != null) Ui.toast(this, r.message, true)
+        }
         val keep = p.imageFiles()
         created.filter { it !in keep }.forEach { Store.imageFile(this, it).delete() }
         listOfNotNull(origImage, origImageOn).forEach { if (it !in keep) Store.imageFile(this, it).delete() }
         saved = true
-        if (st.activeId == p.id) {
-            // it is on right now: apply the edited version, keeping the same end time
-            val r = Engine.activate(this, p, st.expiresAt, previousContent = before)
-            if (!r.ok || r.message != null) Ui.toast(this, r.message ?: "", true)
-        }
         Widgets.updateAll(this)
         Schedules.reschedule(this)
         finish()
