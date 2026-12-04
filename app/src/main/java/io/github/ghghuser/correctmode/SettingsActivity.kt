@@ -209,7 +209,7 @@ class SettingsActivity : Activity() {
     private fun addVersion() {
         val card = Ui.card(this)
         card.addView(Ui.text(this, s(R.string.about_title), 16f, bold = true))
-        card.addView(Ui.text(this, s(R.string.diag_version, BuildConfig.VERSION_NAME, BuildConfig.BUILD_NUMBER), 13f))
+        card.addView(Ui.text(this, s(R.string.diag_version, BuildConfig.VERSION_NAME), 13f))
         content.addView(card)
     }
 

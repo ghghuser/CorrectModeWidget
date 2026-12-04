@@ -19,6 +19,13 @@ object FlatIcons {
         "music" to R.drawable.ic_f_music,
         "heart" to R.drawable.ic_f_heart,
         "flight" to R.drawable.ic_f_flight,
+        // Bluetooth templates: headphones = all Bluetooth audio, note = earphones only; the small mark = ringer mode
+        "hp_bell" to R.drawable.ic_f_hp_bell,
+        "hp_vib" to R.drawable.ic_f_hp_vib,
+        "hp_mute" to R.drawable.ic_f_hp_mute,
+        "note_bell" to R.drawable.ic_f_note_bell,
+        "note_vib" to R.drawable.ic_f_note_vib,
+        "note_mute" to R.drawable.ic_f_note_mute,
     )
     private val map = ALL.toMap()
     fun has(key: String): Boolean = map.containsKey(key)
