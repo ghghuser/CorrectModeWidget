@@ -48,8 +48,6 @@ class WizardActivity : Activity() {
         const val YES = 0; const val NO = 1; const val DEPENDS = 2
         const val MODE_CUSTOM = 0; const val MODE_NONE = 1; const val MODE_ALL = 2
         const val UNSET = -1
-        const val GAP_DP = 12
-        const val SIDE_DP = 18 // left / right padding of the card content (before: 28, which left the text a narrow column)
     }
 
     // answers
@@ -85,8 +83,8 @@ class WizardActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT) // fixed size
-        val root = Ui.vbox(this).apply { setPadding(dp(SIDE_DP), dp(24), dp(SIDE_DP), dp(20)) }
-        stepText = Ui.text(this, "", 17f, secondary = true).apply { gravity = Gravity.CENTER }
+        val root = Ui.vbox(this).apply { setPadding(px(R.dimen.ui_wiz_side), px(R.dimen.ui_wiz_top), px(R.dimen.ui_wiz_side), px(R.dimen.ui_wiz_bottom)) }
+        stepText = Ui.text(this, "", sp(R.dimen.ui_wiz_step_text), secondary = true).apply { gravity = Gravity.CENTER }
         root.addView(stepText, Ui.lp())
         body = Ui.vbox(this)
         root.addView(ScrollView(this).apply { addView(body) }, Ui.lp(h = 0, weight = 1f).apply { topMargin = dp(4) })
@@ -150,41 +148,44 @@ class WizardActivity : Activity() {
 
     // ---- building blocks (one spacing and one look for every button) -------------------------------
 
+    /** the space between elements (res/values/ui_metrics.xml) */
+    private val gap: Int get() = px(R.dimen.ui_wiz_gap)
+
     private fun title(text: String) {
-        body.addView(Ui.text(this, text, 20f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(8)) }, Ui.lp())
+        body.addView(Ui.text(this, text, sp(R.dimen.ui_wiz_title_text), bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(8)) }, Ui.lp())
     }
 
     private fun label(text: String, enabled: Boolean = true): TextView =
-        Ui.text(this, text, 15f, bold = true).apply {
-            gravity = Gravity.CENTER; setPadding(0, dp(GAP_DP * 2), 0, 0)
+        Ui.text(this, text, sp(R.dimen.ui_wiz_label_text), bold = true).apply {
+            gravity = Gravity.CENTER; setPadding(0, gap * 2, 0, 0)
             if (!enabled) alpha = 0.4f // same grey as the disabled answers below
         }
 
     private fun small(text: String): TextView =
-        Ui.text(this, text, 12f, secondary = true).apply { gravity = Gravity.CENTER; setPadding(dp(4), dp(GAP_DP), dp(4), 0) }
+        Ui.text(this, text, sp(R.dimen.ui_wiz_small_text), secondary = true).apply { gravity = Gravity.CENTER; setPadding(dp(4), gap, dp(4), 0) }
 
     /** Views side by side with the same gap everywhere. */
     private fun rowOf(vararg v: View): LinearLayout {
         val r = Ui.hbox(this)
-        if (v.size == 1) { // a lone button: not the full width (it would look stretched), 70 % and centered
+        if (v.size == 1) { // a lone button: not the full width (it would look stretched), narrower and centered
             r.weightSum = 1f; r.gravity = Gravity.CENTER_HORIZONTAL
-            r.addView(v[0], Ui.lp(0, weight = 0.7f))
+            r.addView(v[0], Ui.lp(0, weight = resources.getInteger(R.integer.ui_wiz_single_percent) / 100f))
             return r
         }
-        v.forEachIndexed { i, view -> r.addView(view, Ui.lp(0, weight = 1f).apply { if (i > 0) marginStart = dp(GAP_DP) }) }
+        v.forEachIndexed { i, view -> r.addView(view, Ui.lp(0, weight = 1f).apply { if (i > 0) marginStart = gap }) }
         return r
     }
 
-    private fun addRow(vararg v: View) { body.addView(rowOf(*v), Ui.lp().apply { topMargin = dp(GAP_DP) }) }
+    private fun addRow(vararg v: View) { body.addView(rowOf(*v), Ui.lp().apply { topMargin = gap }) }
 
     /** An answer button: outlined, the chosen one is filled. Not a Button, so every answer looks the same. */
-    private fun choice(text: String, selected: Boolean, enabled: Boolean = true, hPadDp: Int = 16, onClick: () -> Unit): TextView =
-        Ui.text(this, text, 15f, bold = selected).apply {
+    private fun choice(text: String, selected: Boolean, enabled: Boolean = true, hPad: Int = R.dimen.ui_wiz_choice_pad_side, onClick: () -> Unit): TextView =
+        Ui.text(this, text, sp(R.dimen.ui_wiz_choice_text), bold = selected).apply {
             gravity = Gravity.CENTER
-            minHeight = dp(56)
-            setPadding(dp(hPadDp), dp(14), dp(hPadDp), dp(14))
+            minHeight = px(R.dimen.ui_wiz_choice_min_height)
+            setPadding(px(hPad), px(R.dimen.ui_wiz_choice_pad_vert), px(hPad), px(R.dimen.ui_wiz_choice_pad_vert))
             background = GradientDrawable().apply {
-                cornerRadius = dp(32).toFloat() // larger than half the height: a pill, also when the label takes two lines
+                cornerRadius = px(R.dimen.ui_wiz_choice_radius).toFloat() // larger than half the height: a pill, also when the label takes two lines
                 if (selected) { setColor(0x331F6FEB); setStroke(dp(2), 0xFF1F6FEB.toInt()) } else setStroke(dp(1), 0x55808080)
             }
             isSelected = selected
@@ -257,11 +258,11 @@ class WizardActivity : Activity() {
         val lines = ArrayList<String>()
         for (pg in history) lines.add("Q" + (questionPages().indexOf(pg) + 1) + " " + s(historyLabel(pg)) + ": " + historyAnswer(pg))
         if (lines.isEmpty()) return
-        val box = Ui.vbox(this).apply { alpha = 0.6f; gravity = Gravity.CENTER_HORIZONTAL; setPadding(0, dp(GAP_DP * 3), 0, 0) }
-        box.addView(Ui.text(this, s(R.string.wiz_history), 11f, bold = true, secondary = true).apply { gravity = Gravity.CENTER })
+        val box = Ui.vbox(this).apply { alpha = 0.6f; gravity = Gravity.CENTER_HORIZONTAL; setPadding(0, gap * 3, 0, 0) }
+        box.addView(Ui.text(this, s(R.string.wiz_history), sp(R.dimen.ui_wiz_history_text), bold = true, secondary = true).apply { gravity = Gravity.CENTER })
         lines.asReversed().forEachIndexed { i, l ->
-            if (i > 0) box.addView(Ui.text(this, "↑", 11f, secondary = true).apply { gravity = Gravity.CENTER })
-            box.addView(Ui.text(this, l, 11f, secondary = true).apply { gravity = Gravity.CENTER })
+            if (i > 0) box.addView(Ui.text(this, "↑", sp(R.dimen.ui_wiz_history_text), secondary = true).apply { gravity = Gravity.CENTER })
+            box.addView(Ui.text(this, l, sp(R.dimen.ui_wiz_history_text), secondary = true).apply { gravity = Gravity.CENTER })
         }
         body.addView(box, Ui.lp())
     }
@@ -335,7 +336,7 @@ class WizardActivity : Activity() {
         body.addView(CheckBox(this).apply {
             text = s(R.string.wiz_tap_vibe); isChecked = tapVibe
             setOnCheckedChangeListener { _, v -> tapVibe = v; render() }
-        }, Ui.lp().apply { topMargin = dp(GAP_DP * 2) })
+        }, Ui.lp().apply { topMargin = gap * 2 })
         // only the switches this answer depends on: ring vibration for a vibrating call, alarm / touch for the tick
         val needed = ArrayList<Pair<Int, VibSettings.State>>()
         if (vib == YES || vib == DEPENDS) needed.add(R.string.wiz_vib_ring to VibSettings.ring(this))
@@ -347,7 +348,7 @@ class WizardActivity : Activity() {
                 if (allOn) addView(small(s(R.string.wiz_vib_ok)), Ui.lp())
                 else {
                     addView(small(s(R.string.wiz_vib_need)), Ui.lp())
-                    addView(Ui.button(this@WizardActivity, s(R.string.wiz_open_settings)) { openVibrationSettings() }, Ui.lp().apply { topMargin = dp(GAP_DP) })
+                    addView(Ui.button(this@WizardActivity, s(R.string.wiz_open_settings)) { openVibrationSettings() }, Ui.lp().apply { topMargin = gap })
                 }
             }, Ui.lp())
         }
@@ -398,9 +399,9 @@ class WizardActivity : Activity() {
         list.addView(check(s(R.string.allow_reminders), { rem }, { rem = it }))
         list.addView(check(s(R.string.allow_events), { evt }, { evt = it }))
         // apps: not a per-profile setting
-        list.addView(Ui.text(this, s(R.string.wiz_row_apps_only), 15f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(GAP_DP), 0, 0) }, Ui.lp())
-        list.addView(Ui.button(this, s(R.string.wiz_apps_open)) { Ui.openPrioritySettings(this) }, Ui.lp().apply { topMargin = dp(GAP_DP) })
-        body.addView(list, Ui.lp().apply { topMargin = dp(GAP_DP) })
+        list.addView(Ui.text(this, s(R.string.wiz_row_apps_only), 15f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, gap, 0, 0) }, Ui.lp())
+        list.addView(Ui.button(this, s(R.string.wiz_apps_open)) { Ui.openPrioritySettings(this) }, Ui.lp().apply { topMargin = gap })
+        body.addView(list, Ui.lp().apply { topMargin = gap })
         val foot = small(s(R.string.wiz_list_foot)).apply { textSize = 11f; setTextColor(getColor(R.color.accent)) }
         nav(true, between = foot) { go(after(P_LIST)) }
     }
@@ -451,8 +452,8 @@ class WizardActivity : Activity() {
     private fun renderVol() {
         title(s(R.string.wiz_q_vol))
         addRow(
-            choice(s(R.string.wiz_vol_keep), volMode == VolMode.OFF, hPadDp = 6) { volMode = VolMode.OFF; render() },
-            choice(s(R.string.wiz_vol_back), volMode == VolMode.RESTORE_SAVED, hPadDp = 6) { // narrow padding: the first line must not wrap
+            choice(s(R.string.wiz_vol_keep), volMode == VolMode.OFF, hPad = R.dimen.ui_wiz_volume_pad_side) { volMode = VolMode.OFF; render() },
+            choice(s(R.string.wiz_vol_back), volMode == VolMode.RESTORE_SAVED, hPad = R.dimen.ui_wiz_volume_pad_side) { // narrow padding: the first line must not wrap
                 volMode = VolMode.RESTORE_SAVED; render() },
         )
         addRow(choice(s(R.string.wiz_vol_pick), volMode == VolMode.FIXED) { pickVolumes() })
@@ -634,7 +635,7 @@ class WizardActivity : Activity() {
             row.addView(col, Ui.lp(0, weight = 1f))
             box.addView(row)
             if (!isNew) {
-                box.addView(Ui.text(this, s(R.string.wiz_exists), 12f, bold = true).apply { setPadding(0, dp(GAP_DP / 2), 0, 0) }, Ui.lp())
+                box.addView(Ui.text(this, s(R.string.wiz_exists), 12f, bold = true).apply { setPadding(0, gap / 2, 0, 0) }, Ui.lp())
                 box.alpha = 0.6f
             } else {
                 val toggle = View.OnClickListener { if (i in picked) picked.remove(i) else picked.add(i); render() }
@@ -644,7 +645,7 @@ class WizardActivity : Activity() {
                 chips.setOnLongClickListener { rename(i, name); true }
             }
             box.setOnLongClickListener { rename(i, name); true }
-            body.addView(box, Ui.lp().apply { topMargin = dp(GAP_DP) })
+            body.addView(box, Ui.lp().apply { topMargin = gap })
         }
         // short notes about answers that did not matter
         val notes = ArrayList<String>()
@@ -657,7 +658,7 @@ class WizardActivity : Activity() {
             notes.add(if (autoOff) s(R.string.wiz_note_sched, Ui.clock(p.schedStart), Ui.clock(p.schedEnd)) else s(R.string.wiz_note_sched_on, Ui.clock(p.schedStart)))
         }
         for (n in notes) body.addView(small("※ $n"), Ui.lp())
-        body.addView(Ui.text(this, s(R.string.legend), 11f, secondary = true).apply { setPadding(0, dp(GAP_DP), 0, 0) }, Ui.lp())
+        body.addView(Ui.text(this, s(R.string.legend), 11f, secondary = true).apply { setPadding(0, gap, 0, 0) }, Ui.lp())
         val chosen = made.indices.filter { it in picked && made[it] in fresh }.map { made[it].p }
         if (fresh.isEmpty()) {
             nav(true, s(R.string.wiz_close)) { finish() }

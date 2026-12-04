@@ -75,8 +75,6 @@ object Widgets {
     /** Which sides of a button are the OUTER sides of its widget (only those get the outer margin in a joined set). */
     class Edges(val left: Boolean, val top: Boolean, val right: Boolean, val bottom: Boolean)
 
-    /** How much of the normal look stays visible while a button is faded (busy / another one is on). */
-    private const val FADE_PERCENT = 35
 
     private fun withAlpha(color: Int, percent: Int): Int =
         if (percent >= 100) color else (((color ushr 24) * percent / 100) shl 24) or (color and 0xFFFFFF)
@@ -97,7 +95,6 @@ object Widgets {
      * [boxDp]: size of the widget area; with [Profile.keepRatio] the button becomes a perfect square / circle in it.
      */
     enum class Margins { OWN, LIST, NONE }
-    private const val LIST_MARGIN = 2
 
     fun bindItem(
         ctx: Context, rv: RemoteViews, p: Profile, active: Boolean, tap: PendingIntent?, dim: Boolean = false,
@@ -105,25 +102,28 @@ object Widgets {
         margins: Margins = Margins.OWN,
     ) {
         val dp = ctx.resources.displayMetrics.density
+        // sizes: res/values/ui_metrics.xml
+        val fadePercent = ctx.resources.getInteger(R.integer.ui_widget_fade_percent)
+        val listMargin = ctx.resources.getInteger(R.integer.ui_widget_list_margin_dp)
         val bg0 = if (active) pair(p.bgOn, BG_ON) else pair(p.bgOff, BG_OFF)
         val a = if (active) p.bgOnA else p.bgOffA
         // faded while the app is busy with the last tap, or (switch widget) while another button is on:
-        // the normal look at a strong transparency ([FADE_PERCENT]), not a grey colour
+        // the normal look at a strong transparency (ui_widget_fade_percent), not a grey colour
         val grey = dim || (tap != null && System.currentTimeMillis() < Store.busyUntil(ctx))
         // opaque colour + image alpha: a translucent colour filter would only be blended with the white shape (stays opaque)
         val bg = (bg0.first or 0xFF000000.toInt()) to (bg0.second or 0xFF000000.toInt())
         val fg0 = if (active) pair(p.fgOn, FG_ON) else pair(p.fgOff, FG_OFF)
-        val fg = if (grey) withAlpha(fg0.first, FADE_PERCENT) to withAlpha(fg0.second, FADE_PERCENT) else fg0
+        val fg = if (grey) withAlpha(fg0.first, fadePercent) to withAlpha(fg0.second, fadePercent) else fg0
         // "no background": the button area stays tappable, only the coloured shape is not drawn
         rv.setViewVisibility(R.id.item_bg, if (noBg || a == 0 || (if (active) p.bgOn else p.bgOff) == ColorMark.TRANSPARENT) View.GONE else View.VISIBLE)
         rv.setImageViewResource(R.id.item_bg, joinShape ?: shapeRes(p.shape))
         rv.setColorInt(R.id.item_bg, "setColorFilter", bg.first, bg.second)
-        rv.setInt(R.id.item_bg, "setImageAlpha", ((if (grey) a * FADE_PERCENT / 100 else a) * 255 / 100).coerceIn(0, 255))
+        rv.setInt(R.id.item_bg, "setImageAlpha", ((if (grey) a * fadePercent / 100 else a) * 255 / 100).coerceIn(0, 255))
         // margins: the profile's own, the same small one for every button of a list (otherwise it looks ragged), or none
-        val mL = when (margins) { Margins.OWN -> p.mL; Margins.LIST -> LIST_MARGIN; else -> 0 }
-        val mT = when (margins) { Margins.OWN -> p.mT; Margins.LIST -> LIST_MARGIN; else -> 0 }
-        val mR = when (margins) { Margins.OWN -> p.mR; Margins.LIST -> LIST_MARGIN; else -> 0 }
-        val mB = when (margins) { Margins.OWN -> p.mB; Margins.LIST -> LIST_MARGIN; else -> 0 }
+        val mL = when (margins) { Margins.OWN -> p.mL; Margins.LIST -> listMargin; else -> 0 }
+        val mT = when (margins) { Margins.OWN -> p.mT; Margins.LIST -> listMargin; else -> 0 }
+        val mR = when (margins) { Margins.OWN -> p.mR; Margins.LIST -> listMargin; else -> 0 }
+        val mB = when (margins) { Margins.OWN -> p.mB; Margins.LIST -> listMargin; else -> 0 }
 
         // margins around the button; with "keep ratio" the rest of the room is shared out so the shape stays square
         fun px(v: Float) = (v * dp).roundToInt()
@@ -171,9 +171,9 @@ object Widgets {
 
         val state = Loc.str(ctx, if (active) R.string.state_on else R.string.state_off)
         rv.setFloat(R.id.item_root, "setAlpha", 1f)
-        rv.setFloat(R.id.item_emoji, "setAlpha", if (grey) FADE_PERCENT / 100f else 1f) // colour emojis ignore the text colour
-        rv.setInt(R.id.item_image, "setImageAlpha", if (grey) FADE_PERCENT * 255 / 100 else 255)
-        rv.setInt(R.id.item_icon, "setImageAlpha", if (grey) FADE_PERCENT * 255 / 100 else 255)
+        rv.setFloat(R.id.item_emoji, "setAlpha", if (grey) fadePercent / 100f else 1f) // colour emojis ignore the text colour
+        rv.setInt(R.id.item_image, "setImageAlpha", if (grey) fadePercent * 255 / 100 else 255)
+        rv.setInt(R.id.item_icon, "setImageAlpha", if (grey) fadePercent * 255 / 100 else 255)
         // a warning mark while the last problem (changed from outside, release failed ...) is still not cleared
         rv.setViewVisibility(R.id.item_warn, if (tap != null && Store.lastError(ctx) != null) View.VISIBLE else View.GONE)
         rv.setContentDescription(R.id.item_root, p.name + ": " + state)

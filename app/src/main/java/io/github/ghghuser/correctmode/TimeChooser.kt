@@ -30,7 +30,7 @@ object TimeChooser {
      * "ask every time" and uses the "every time" labels for the time rows). [onRefresh] redraws after a history delete.
      */
     fun rows(a: Activity, box: LinearLayout, k: Kind, current: Int?, withAsk: Boolean, onCancel: () -> Unit, onRefresh: () -> Unit, onPick: (Int) -> Unit) {
-        if (current != null) box.addView(Ui.text(a, Loc.str(a, R.string.current_mark_hint), 11f, secondary = true))
+        if (current != null) box.addView(Ui.text(a, Loc.str(a, R.string.current_mark_hint), a.sp(R.dimen.ui_time_hint_text), secondary = true))
         fun mark(code: Int, text: String) = if (current == code) "✓ $text" else text
         fun row(code: Int, text: String, remember: Boolean = false, tap: (() -> Unit)? = null) {
             box.addView(Ui.button(a, mark(code, text)) {
@@ -56,7 +56,7 @@ object TimeChooser {
                 }
             })
         }
-        if (hist.isNotEmpty()) box.addView(Ui.text(a, Loc.str(a, R.string.recent_delete_hint), 11f, secondary = true))
+        if (hist.isNotEmpty()) box.addView(Ui.text(a, Loc.str(a, R.string.recent_delete_hint), a.sp(R.dimen.ui_time_hint_text), secondary = true))
 
         box.addView(Ui.button(a, Loc.str(a, R.string.duration_free)) {
             Ui.promptText(a, Loc.str(a, if (k == Kind.START) R.string.start_free_title else R.string.duration_free_title),
@@ -74,9 +74,9 @@ object TimeChooser {
         a: Activity, title: String, k: Kind, current: Int?, withAsk: Boolean,
         footer: ((LinearLayout) -> Unit)? = null, onCancel: () -> Unit = {}, subtitle: String? = null, onPick: (Int) -> Unit,
     ) {
-        val box = Ui.vbox(a).apply { setPadding(a.dp(16), a.dp(8), a.dp(16), 0) }
+        val box = Ui.vbox(a).apply { setPadding(a.px(R.dimen.ui_dialog_list_pad_side), a.px(R.dimen.ui_dialog_list_pad_vert), a.px(R.dimen.ui_dialog_list_pad_side), 0) }
         var dialog: AlertDialog? = null
-        if (subtitle != null) box.addView(Ui.text(a, subtitle, 15f, secondary = true).apply { setPadding(0, 0, 0, a.dp(4)) })
+        if (subtitle != null) box.addView(Ui.text(a, subtitle, a.sp(R.dimen.ui_time_subtitle_text), secondary = true).apply { setPadding(0, 0, 0, a.dp(4)) })
         rows(a, box, k, current, withAsk, { dialog?.dismiss(); onCancel() }, { dialog?.dismiss(); show(a, title, k, current, withAsk, footer, onCancel, subtitle, onPick) }) { code ->
             dialog?.dismiss(); onPick(code)
         }
