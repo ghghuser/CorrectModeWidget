@@ -109,6 +109,7 @@ object Notifier {
     private const val CH_INFO = "info"
     private const val ID_ACTIVE = 1
     private const val ID_INFO = 2
+    const val ID_WORKING = 3
     const val ACTION_RELEASE = "io.github.ghghuser.correctmode.RELEASE"
     const val ACTION_REPOST = "io.github.ghghuser.correctmode.REPOST"
 
@@ -177,6 +178,16 @@ object Notifier {
         } catch (e: Exception) {
             // no notification permission etc. - the profile itself still works
         }
+    }
+
+    /** Notification of BgService (normally not even shown: the system defers it and the job takes a few seconds). */
+    fun working(ctx: Context): Notification {
+        ensureChannels(ctx)
+        return Notification.Builder(ctx, CH_INFO)
+            .setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle(Loc.wrap(ctx).getString(R.string.bg_working))
+            .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED)
+            .build()
     }
 
     fun cancelActive(ctx: Context) { nm(ctx).cancel(ID_ACTIVE) }

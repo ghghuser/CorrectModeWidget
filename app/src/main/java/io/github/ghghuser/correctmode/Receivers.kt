@@ -13,9 +13,9 @@ class ExpireReceiver : BroadcastReceiver() {
         // EXPIRE = auto release; RECHECK = a short "look at the real state again" alarm. Both end in reconcile,
         // which re-reads the device, so a forged or early call can never do more than that.
         when (intent.action) {
-            Scheduler.ACTION_EXPIRE, Scheduler.ACTION_RECHECK, Scheduler.ACTION_WATCH -> Engine.reconcile(context)
+            Scheduler.ACTION_EXPIRE, Scheduler.ACTION_RECHECK, Scheduler.ACTION_WATCH -> BgService.reconcile(context)
             Scheduler.ACTION_REDRAW -> Widgets.updateAll(context)
-            Schedules.ACTION -> Schedules.runDue(context) // timer that turns a profile on
+            Schedules.ACTION -> BgService.run(context, BgService.Job.SCHEDULES) // timer that turns a profile on
         }
     }
 }
@@ -24,10 +24,10 @@ class ExpireReceiver : BroadcastReceiver() {
 class ActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            Notifier.ACTION_RELEASE -> Engine.release(context, Reason.USER)
+            Notifier.ACTION_RELEASE -> BgService.run(context, BgService.Job.RELEASE)
             // The user swiped the "on" notification away: put it back if a profile is still on
             // (reconcile re-checks the real state and does nothing when nothing is on).
-            Notifier.ACTION_REPOST -> Engine.reconcile(context)
+            Notifier.ACTION_REPOST -> BgService.reconcile(context)
         }
     }
 }
@@ -39,10 +39,7 @@ class ActionReceiver : BroadcastReceiver() {
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> {
-                Engine.reconcile(context)
-                Schedules.runDue(context) // also re-registers the timer alarm
-            }
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> BgService.run(context, BgService.Job.BOOT)
         }
     }
 }
