@@ -233,7 +233,7 @@ class SettingsActivity : Activity() {
         }
         val err = Store.lastError(this)
         card.addView(Ui.text(this, if (err == null) s(R.string.diag_no_error) else s(R.string.diag_last_error) + "\n" + err, 13f))
-        if (err != null) card.addView(Ui.button(this, s(R.string.diag_clear)) { Store.setLastError(this, null); Widgets.updateAll(this); rebuild() })
+        if (err != null) card.addView(Ui.button(this, s(R.string.diag_clear)) { Store.setLastError(this, null); rebuild() /* setLastError redraws the widgets */ })
         content.addView(card)
     }
 }
