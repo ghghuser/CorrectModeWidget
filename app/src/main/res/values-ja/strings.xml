@@ -157,7 +157,7 @@
     <string name="terms_body">マナーモード = 着信音 / バイブ / ミュートの切替。\nDND = Do Not Disturb(サイレントモード)。通知や通話を絞る機能。\n\n取り違えを避けるため、このアプリでは「マナーモード」と「DND」とだけ表記。\nプロファイル = この2つの組み合わせ1つ。</string>
 
     <string name="diag_title">診断</string>
-    <string name="diag_version">CorrectMode v%1$s(ビルド #%2$d)</string>
+    <string name="diag_version">CorrectMode v%1$s</string>
     <string name="about_title">バージョン情報</string>
     <string name="diag_no_error">エラーの記録なし</string>
     <string name="diag_last_error">直近のエラー:</string>
