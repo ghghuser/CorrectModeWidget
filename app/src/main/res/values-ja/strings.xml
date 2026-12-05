@@ -430,6 +430,6 @@
     <string name="wiz_note_sched_on">自動オンは毎日 %1$s に仮設定。作成後、編集画面で変更可</string>
     <string name="bg_working">切り替え中</string>
     <string name="edit_not_saved">変更は未保存。</string>
-    <string name="dnd_by_mute">連動オン(ミュート)</string>
-    <string name="dnd_mute_note">アプリからミュートにすると、DNDも自動でオン(Androidの仕様)</string>
+    <string name="dnd_by_mute">オン(ミュートのため)</string>
+    <string name="dnd_off_muted">指定なし(ミュートのため、DNDはオン)</string>
 </resources>

@@ -430,6 +430,6 @@
     <string name="wiz_note_sched_on">Turn-on every day at %1$s is a placeholder. Change it in the editor after creating.</string>
     <string name="bg_working">Switching</string>
     <string name="edit_not_saved">Changes not saved.</string>
-    <string name="dnd_by_mute">On with Mute</string>
-    <string name="dnd_mute_note">Muting from an app also turns DND on (Android behaviour).</string>
+    <string name="dnd_by_mute">On (because of Mute)</string>
+    <string name="dnd_off_muted">Not set (Mute turns DND on)</string>
 </resources>
