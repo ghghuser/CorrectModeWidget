@@ -324,7 +324,9 @@ class ProfileEditActivity : Activity(), BackGuard {
         val opts = listOf(Dnd.OFF to "📢", Dnd.NONE to "🚫", Dnd.PRIORITY to "🔉")
         for ((d, emoji) in opts) {
             val rb = RadioButton(this).apply {
-                text = emoji + " " + Describe.dnd(this@ProfileEditActivity, d)
+                // with Mute, "off" would not be true: the app sets no DND, but Android turns one on by itself
+                val byMute = d == Dnd.OFF && p.ringer == Ringer.MUTE
+                text = emoji + " " + if (byMute) s(R.string.dnd_off_muted) else Describe.dnd(this@ProfileEditActivity, d)
                 isChecked = p.dnd == d
                 setOnClickListener { p.dnd = d; refreshBehavior() }
             }
@@ -387,10 +389,7 @@ class ProfileEditActivity : Activity(), BackGuard {
         val pri = p.dnd == Dnd.PRIORITY
         setEnabledDeep(detailBox, pri)
         detailBox.alpha = if (pri) 1f else 0.4f
-        // under the DND choices: what Android does by itself with this combination
-        val byMute = p.dnd == Dnd.OFF && p.ringer == Ringer.MUTE
-        forcedNote.text = s(if (byMute) R.string.dnd_mute_note else R.string.dnd_forced_note)
-        forcedNote.visibility = if (byMute || p.dnd == Dnd.NONE) View.VISIBLE else View.GONE
+        forcedNote.visibility = if (p.dnd == Dnd.NONE) View.VISIBLE else View.GONE
         callsBtn.text = "📞 " + s(R.string.allow_calls) + ": " + Describe.senders(this, p.calls)
         msgBtn.text = "💬 " + s(R.string.allow_messages) + ": " + Describe.senders(this, p.messages)
         btCheck.visibility = if (p.media) View.GONE else View.VISIBLE
