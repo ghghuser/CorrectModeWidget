@@ -9,7 +9,7 @@
     <string name="ringer_mute">Mute</string>
     <string name="dnd_label">DND</string>
     <string name="dnd_heading">DND (mode)</string>
-    <string name="dnd_off">Off (sound on)</string>
+    <string name="dnd_off">Off (no limits)</string>
     <string name="dnd_priority">Notification filter (allow some sounds)</string>
     <string name="dnd_none">On (no sound at all)</string>
     <string name="dnd_forced_note">With On (no sound at all) Android itself silences the phone. The ringer mode is not changed.</string>
