@@ -9,7 +9,7 @@
     <string name="ringer_mute">ミュート</string>
     <string name="dnd_label">DND</string>
     <string name="dnd_heading">DND(モード)</string>
-    <string name="dnd_off">オフ(音あり)</string>
+    <string name="dnd_off">オフ(制限なし)</string>
     <string name="dnd_priority">通知フィルタ(音声を許可)</string>
     <string name="dnd_none">オン(すべて音なし)</string>
     <string name="dnd_forced_note">「オン(すべて音なし)」では、Android自身が端末を消音にする。マナーモードの設定は変更しない</string>
