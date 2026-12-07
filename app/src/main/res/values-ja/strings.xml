@@ -29,11 +29,6 @@
     <string name="allow_nothing">なし</string>
     <string name="allowed_prefix">許可:</string>
 
-    <string name="preset_vib_dnd">マナーモード(バイブ+DND優先のみ)</string>
-    <string name="preset_vib">バイブのみ</string>
-    <string name="preset_mute">ミュートのみ</string>
-    <string name="preset_dnd">DND優先のみ(音あり)</string>
-    <string name="preset_normal">通常</string>
 
     <string name="state_on">オン</string>
     <string name="state_off">オフ</string>
