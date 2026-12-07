@@ -29,11 +29,6 @@
     <string name="allow_nothing">nothing</string>
     <string name="allowed_prefix">Allowed:</string>
 
-    <string name="preset_vib_dnd">Quiet (Vibrate + DND priority)</string>
-    <string name="preset_vib">Vibrate only</string>
-    <string name="preset_mute">Mute only</string>
-    <string name="preset_dnd">DND priority (sound on)</string>
-    <string name="preset_normal">Normal</string>
 
     <string name="state_on">On</string>
     <string name="state_off">Off</string>

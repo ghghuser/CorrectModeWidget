@@ -45,8 +45,11 @@ object Describe {
     fun detail(ctx: Context, p: Profile): String {
         if (p.dnd != Dnd.PRIORITY) return summary(ctx, p)
         val allowed = ArrayList<String>()
-        if (p.calls > 0) allowed.add(Loc.str(ctx, R.string.allow_calls) + "(" + senders(ctx, p.calls) + ")")
-        if (p.messages > 0) allowed.add(Loc.str(ctx, R.string.allow_messages) + "(" + senders(ctx, p.messages) + ")")
+        // seen on the device: under Mute even allowed calls / messages neither ring nor vibrate, so they are not listed as allowed
+        if (p.ringer != Ringer.MUTE) {
+            if (p.calls > 0) allowed.add(Loc.str(ctx, R.string.allow_calls) + "(" + senders(ctx, p.calls) + ")")
+            if (p.messages > 0) allowed.add(Loc.str(ctx, R.string.allow_messages) + "(" + senders(ctx, p.messages) + ")")
+        }
         if (p.media) allowed.add(Loc.str(ctx, R.string.allow_media))
         else if (p.mediaOnBt) allowed.add(Loc.str(ctx, R.string.allow_media_bt_short))
         if (p.alarms) allowed.add(Loc.str(ctx, R.string.allow_alarms))
