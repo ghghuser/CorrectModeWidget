@@ -136,4 +136,4 @@
 - つまずき対策: PR は `gh api`。枝のビルドは workflow 417051165 を dispatch(約3〜4分)。main ビルドの Maven 429 は rerun。CodeRabbit は自動レビューなし(回数制限あり)、Greptile はクレジット切れ、SonarCloud は動作
 - Project docs の更新: 先に `project_read` してから `project_write`(読まずに上書きすると拒否される)。一時コピーはリポジトリ内に作り、書いた直後に削除(未追跡ファイルを残さない)
 - private 化の注意(未確認): private にすると Actions の無料枠やレビューサービスの条件が変わる可能性。実行前に調べて伝える
-
+- 2026-12-07: Q12 はユーザーが後回し(再考中)。Q14 の点検(動作・セキュリティ・バグ)は PR #52 まで完了、結果は PROGRESS の一番上。private 化はすべての作業が終わった完全な最後(ユーザー指定)。公開デバッグ鍵を変えると入れ直しになる点は private 化の前に伝える
